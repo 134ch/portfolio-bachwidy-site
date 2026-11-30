@@ -1,0 +1,241 @@
+/* Listings explorer. Colours come from the Infima variables set in src/css/custom.css. */
+
+.page {
+  max-width: 1280px;
+}
+
+.lead {
+  max-width: 70ch;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px 16px;
+  padding: 16px;
+  margin: 24px 0 16px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filters input[type='search'],
+.filters select {
+  font: inherit;
+  font-weight: 400;
+  font-size: 0.95rem;
+  padding: 6px 8px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  min-width: 0;
+}
+
+.filters input:focus-visible,
+.filters select:focus-visible,
+.toolChip:focus-visible,
+.linkButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.search {
+  grid-column: 1 / -1;
+}
+
+.checks {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.filters .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.summary {
+  margin-bottom: 16px;
+}
+
+.count {
+  margin-bottom: 8px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.toolsTitle {
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.toolList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toolChip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+}
+
+.toolChip:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.toolNum {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.linkButton {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
+.table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  vertical-align: top;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding: 8px 10px;
+}
+
+.table thead th {
+  background: var(--ifm-background-surface-color);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.table tr:nth-child(2n) {
+  background: transparent;
+}
+
+.highlight {
+  background: rgba(9, 105, 218, 0.08) !important;
+}
+
+.num {
+  font-family: var(--ifm-font-family-monospace);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.company {
+  font-weight: 600;
+}
+
+.title {
+  margin-top: 2px;
+}
+
+.note {
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.none {
+  color: var(--ifm-color-emphasis-600);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  font-size: 0.78rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(9, 105, 218, 0.4);
+  color: var(--ifm-color-primary-darker);
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .chip {
+  border-color: rgba(88, 166, 255, 0.45);
+  color: var(--ifm-color-primary-lighter);
+}
+
+.officeChip {
+  border-color: var(--ifm-color-emphasis-400);
+  color: var(--ifm-color-emphasis-800);
+}
+
+[data-theme='dark'] .officeChip {
+  border-color: var(--ifm-color-emphasis-400);
+  color: var(--ifm-color-emphasis-800);
+}
+
+.source {
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.pager {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+}

@@ -1,7 +1,7 @@
 ---
 title: "27 Nov 2026: Phase 1 CI checks"
 sidebar_label: "27 Nov 2026: Phase 1 CI checks"
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 ## Goal

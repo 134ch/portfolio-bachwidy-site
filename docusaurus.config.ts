@@ -85,6 +85,8 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
+        {to: '/docs/research/technical-writer-tools-2026', label: 'Research', position: 'left'},
+        {to: '/research/listings', label: 'Listings explorer', position: 'left'},
         {
           href: 'https://github.com/134ch/portfolio-bachwidy-site',
           label: 'GitHub',
@@ -107,6 +109,7 @@ const config: Config = {
           title: 'Research',
           items: [
             {label: 'Docs tools in job listings', to: '/docs/research/technical-writer-tools-2026'},
+            {label: 'Listings explorer', to: '/research/listings'},
           ],
         },
         {
