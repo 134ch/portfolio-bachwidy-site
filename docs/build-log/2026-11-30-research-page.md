@@ -1,7 +1,7 @@
 ---
 title: "30 Nov 2026: Research page and shared brand"
 sidebar_label: "30 Nov 2026: Research page"
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 ## Goal

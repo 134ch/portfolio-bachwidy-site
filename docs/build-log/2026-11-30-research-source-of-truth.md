@@ -1,7 +1,7 @@
 ---
 title: "30 Nov 2026: Research source of truth and listings explorer"
 sidebar_label: "30 Nov 2026: Listings explorer"
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 ## Goal

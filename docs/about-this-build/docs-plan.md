@@ -52,6 +52,7 @@ The site follows the Diátaxis split of four documentation types, plus three typ
 | Start here | Phase 0 |
 | About this build (plan, style guide, inventory) | Phase 0 |
 | Decision records and build log | Phase 0 |
+| Research (technical writer job listings) | Arrived 30 Nov 2026, between Phases 1 and 2 |
 | Case studies and articles | Phase 2 |
 | API | Phase 3 |
 | MCP | Phase 4 |
@@ -60,7 +61,7 @@ The site follows the Diátaxis split of four documentation types, plus three typ
 
 - Budget is $0.
 - Content is plain Markdown. Pages avoid MDX components so they stay portable.
-- The repository starts private. It becomes public when Bach decides, because Git history is permanent.
+- The repository is public. Git history is permanent, so nothing private goes into a commit.
 
 ## How the plan is kept current
 
