@@ -1,7 +1,7 @@
 ---
 title: "27 Nov 2026: Phase 0 foundations"
 sidebar_label: "27 Nov 2026: Phase 0 foundations"
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 ## Goal
