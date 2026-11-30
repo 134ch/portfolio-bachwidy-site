@@ -30,3 +30,14 @@ API
 CI
 Widy
 reviewdog
+Fraunces
+Snagit
+Camtasia
+Lucidchart
+Mintlify
+Heretto
+Paligo
+Visio
+Remotery
+Glassdoor
+Wayback
