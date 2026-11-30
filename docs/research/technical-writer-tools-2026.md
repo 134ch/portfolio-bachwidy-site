@@ -21,7 +21,7 @@ Fewer than 3 in 10 technical writer job listings name a docs tool, and no single
 
 XML, Confluence and Git lead, and the gap between the first and the tenth tool is about 5 percentage points. Each count is the number of listings that name the tool at least once.
 
-![Bar chart of the top 10 docs tools as a share of 1,003 technical writer job listings. XML 8.8%, Confluence 7.9%, Git 7.1%, Markdown 6.7%, Jira 6.4%, HTML 5.9%, FrameMaker 4.8%, GitHub 4.1%, MadCap Flare 3.8%, DITA 3.7%.](/img/research/2026-tw-tools-top10.png)
+![Bar chart of the top 10 docs tools as a share of 1,003 technical writer job listings. XML 8.8%, Confluence 7.9%, Git 7.1%, Markdown 6.7%, Jira 6.4%, HTML 5.9%, FrameMaker 4.8%, GitHub 4.1%, MadCap Flare 3.8%, DITA 3.7%.](./img/2026-tw-tools-top10.png)
 
 | Rank | Tool | Listings | Share |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Docs tools fall into two groups that rarely appear in the same listing. Of the 2
 | Structured authoring | XML, DITA, FrameMaker, MadCap Flare, Oxygen XML | 103 |
 | Both groups | | 38 |
 
-![Diagram of the two tracks. Docs-as-code: Markdown, Git and GitHub. Structured authoring: XML, DITA, FrameMaker and MadCap Flare. Used in both: Confluence, Jira and HTML. A bar shows 74 listings name docs-as-code only, 38 name both and 103 name structured authoring only.](/img/research/2026-tw-tools-two-tracks.png)
+![Diagram of the two tracks. Docs-as-code: Markdown, Git and GitHub. Structured authoring: XML, DITA, FrameMaker and MadCap Flare. Used in both: Confluence, Jira and HTML. A bar shows 74 listings name docs-as-code only, 38 name both and 103 name structured authoring only.](./img/2026-tw-tools-two-tracks.png)
 
 Some tools usually come in pairs:
 

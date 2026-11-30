@@ -16,7 +16,7 @@ Publish the job listings research as a page on this site, so the LinkedIn articl
     - HTML: 61 to 59. Two matches were web addresses ending in `.html`.
 2. Counted Microsoft Office on its own, as a tool that is not a docs tool. Each ambiguous "Word", "Excel" and "Outlook" match was read by hand, and 30 random Word matches were checked in full context.
 3. Exported the listings to `static/data/technical-writer-job-listings-2021-2026.csv`. The file holds company, job title, source, link, year and the tools named. It leaves out the text of the job descriptions, which belongs to each company.
-4. Drew the two charts in the shared palette and saved them in `static/img/research/`. The same files are used in the LinkedIn article.
+4. Drew the two charts in the shared palette and saved them next to the page in `docs/research/img/`. The same files are used in the LinkedIn article.
 5. Wrote the [research page](../research/technical-writer-tools-2026.md) as a reference page.
 6. Applied the palette and fonts in `src/css/custom.css` and `docusaurus.config.ts`, and replaced the logo and favicon with the BW mark.
 
@@ -30,6 +30,7 @@ Publish the job listings research as a page on this site, so the LinkedIn articl
 
 - `npm run build`, `npx tsc`, markdownlint and Vale pass locally. Vale needed 11 product names added to the vocabulary, such as Snagit and Glassdoor.
 - The CSV is served at `/data/technical-writer-job-listings-2021-2026.csv` and returns `200 OK` from a local build.
+- The first CI run failed the link check. lychee could not resolve the root-relative image paths on the research page (`/img/research/...`). The two images moved next to the page and use relative paths (`./img/...`), which lychee checks as local files.
 - The research page in the new palette, light mode:
 
 ![The research page in the light theme, with the BW mark, the page title and the At a glance table](/img/build-log/2026-11-30-research-page.png)
