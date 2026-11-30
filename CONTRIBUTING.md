@@ -11,7 +11,7 @@ This repository has one author, and it still works through branches and pull req
 5. Add a decision record in `docs/adr/` if the change makes or changes a decision.
 6. Commit with a clear message in the imperative, for example `Add content inventory`.
 7. Open a pull request. Fill in the template and read your own diff as a reviewer would.
-8. Merge when the checklist is complete.
+8. Merge when the checklist is complete and all four checks pass. Merges are squash merges.
 
 ## Writing rules
 
@@ -30,7 +30,7 @@ A change is done when:
 
 ## Checks
 
-Every pull request runs four checks in GitHub Actions (`.github/workflows/docs-checks.yml`). Merge only when all four pass.
+Every pull request runs four checks in GitHub Actions (`.github/workflows/docs-checks.yml`). Branch protection on `main` blocks the merge until all four pass, the branch is up to date with `main` and every review conversation is resolved. The rule has no bypass, so it applies to the repository owner too, and nobody can push to `main` directly.
 
 | Check | Tool | Fails on | Config |
 | --- | --- | --- | --- |

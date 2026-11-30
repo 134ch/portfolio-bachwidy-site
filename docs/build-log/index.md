@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 30 Nov 2026 | [Branch protection closes Phase 1](./2026-11-30-phase-1-branch-protection.md) | 1 |
 | 30 Nov 2026 | [Research source of truth and listings explorer](./2026-11-30-research-source-of-truth.md) | 2 |
 | 30 Nov 2026 | [Research page and shared brand](./2026-11-30-research-page.md) | 2 |
 | 27 Nov 2026 | [Phase 1 CI checks](./2026-11-27-phase-1-ci-checks.md) | 1 |
