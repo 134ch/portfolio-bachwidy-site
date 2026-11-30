@@ -8,7 +8,15 @@ import remarkGithubAdmonitionsToDirectives from 'remark-github-admonitions-to-di
 const config: Config = {
   title: 'Bach Widy Portfolio',
   tagline: 'Documentation, case studies and the build log behind them.',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.svg',
+
+  // Shared type with bachwidy.site (ADR-0005).
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap',
+      type: 'text/css',
+    },
+  ],
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -67,7 +75,7 @@ const config: Config = {
     navbar: {
       title: 'Bach Widy Portfolio',
       logo: {
-        alt: 'Bach Widy Portfolio logo',
+        alt: 'BW, the Bach Widy mark',
         src: 'img/logo.svg',
       },
       items: [
@@ -93,6 +101,12 @@ const config: Config = {
             {label: 'Start here', to: '/docs/intro'},
             {label: 'Documentation plan', to: '/docs/about-this-build/docs-plan'},
             {label: 'Style guide', to: '/docs/about-this-build/style-guide'},
+          ],
+        },
+        {
+          title: 'Research',
+          items: [
+            {label: 'Docs tools in job listings', to: '/docs/research/technical-writer-tools-2026'},
           ],
         },
         {
