@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 3 Dec 2026 | [Phase 2 Content MVP, information architecture, and templates](./2026-12-03-phase-2-content-mvp.md) | 2 |
 | 30 Nov 2026 | [Branch protection closes Phase 1](./2026-11-30-phase-1-branch-protection.md) | 1 |
 | 30 Nov 2026 | [Research source of truth and listings explorer](./2026-11-30-research-source-of-truth.md) | 2 |
 | 30 Nov 2026 | [Research page and shared brand](./2026-11-30-research-page.md) | 2 |

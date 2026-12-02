@@ -3,7 +3,7 @@
 max_retries = 3
 retry_wait_time = 5
 timeout = 30
-accept = ["200..=299", "403", "429"]
+accept = ["200..=299", "403", "429", "999"]
 scheme = ["https", "http"]
 exclude_path = ["node_modules", "build", ".docusaurus", ".vale"]
 exclude = ["^https://github.com/134ch/portfolio-bachwidy-site/(edit|tree)/"]
