@@ -85,7 +85,23 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
-        {to: '/docs/research/technical-writer-tools-2026', label: 'Research', position: 'left'},
+        {to: '/docs/about', label: 'About', position: 'left'},
+        {
+          to: '/docs/case-studies/markdown-converters-benchmark',
+          label: 'Case studies',
+          position: 'left',
+        },
+        {
+          to: '/docs/guides/run-docs-checks-locally',
+          label: 'Guides',
+          position: 'left',
+        },
+        {to: '/docs/articles', label: 'Articles', position: 'left'},
+        {
+          to: '/docs/research/technical-writer-tools-2026',
+          label: 'Research',
+          position: 'left',
+        },
         {to: '/research/listings', label: 'Listings explorer', position: 'left'},
         {
           href: 'https://github.com/134ch/portfolio-bachwidy-site',
@@ -101,8 +117,20 @@ const config: Config = {
           title: 'This site',
           items: [
             {label: 'Start here', to: '/docs/intro'},
+            {label: 'About', to: '/docs/about'},
             {label: 'Documentation plan', to: '/docs/about-this-build/docs-plan'},
             {label: 'Style guide', to: '/docs/about-this-build/style-guide'},
+          ],
+        },
+        {
+          title: 'Work and writing',
+          items: [
+            {
+              label: 'Case studies',
+              to: '/docs/case-studies/markdown-converters-benchmark',
+            },
+            {label: 'Guides', to: '/docs/guides/run-docs-checks-locally'},
+            {label: 'Articles', to: '/docs/articles'},
           ],
         },
         {

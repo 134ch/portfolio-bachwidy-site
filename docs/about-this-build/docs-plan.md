@@ -47,15 +47,20 @@ The site follows the Diátaxis split of four documentation types, plus three typ
 
 ## Planned structure
 
-| Section | Arrives in |
-| --- | --- |
-| Start here | Phase 0 |
-| About this build (plan, style guide, inventory) | Phase 0 |
-| Decision records and build log | Phase 0 |
-| Research (technical writer job listings) | Arrived 30 Nov 2026, between Phases 1 and 2 |
-| Case studies and articles | Phase 2 |
-| API | Phase 3 |
-| MCP | Phase 4 |
+The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-specific folders ([ADR-0007](../adr/0007-phase-2-information-architecture.md), [Information architecture](./information-architecture.md)).
+
+| Section | Status as of 3 Dec 2026 | Phase |
+| --- | --- | --- |
+| Start here (`intro.md`) | Live | Phase 0 (updated Phase 2) |
+| About (`about.md`) | Live | Phase 2 |
+| Case studies (`case-studies/`) | First case study live | Phase 2 |
+| How-to guides (`guides/`) | First guide live | Phase 2 |
+| Articles (`articles/`) | Index and first article live | Phase 2 |
+| Research (`research/` and `/research/listings`) | Live (30 Nov 2026) | Between Phases 1 and 2 |
+| About this build (`about-this-build/`, including IA and templates) | Live | Phase 0 (expanded Phase 2) |
+| Decision records and build log (`adr/`, `build-log/`) | Live | Phase 0 onward |
+| API | Planned | Phase 3 |
+| MCP | Planned | Phase 4 |
 
 ## Constraints
 
@@ -71,6 +76,8 @@ The site follows the Diátaxis split of four documentation types, plus three typ
 
 ## Open questions
 
+As of 3 Dec 2026, the Phase 2 information architecture ([Information architecture](./information-architecture.md)), page templates, and initial Content MVP pages (About, Markdown converters benchmark case study, local docs checks how-to guide, and first article) are live. The open items remaining are:
+
 - Success measures beyond the phase checks. Bach sets these.
-- Which case studies come first in Phase 2.
-- Whether the site needs a services page at launch or after the first case studies.
+- Which additional case studies from the content inventory to source and write next in Phase 2.
+- When to add the planned Services and Contact pages alongside the Content MVP.

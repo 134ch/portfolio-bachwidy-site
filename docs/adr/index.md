@@ -13,3 +13,4 @@ A decision record (ADR) captures one decision: the context, the options, the cho
 | [ADR-0004](./0004-vale-microsoft-base.md) | Use the Microsoft style as the Vale base | Accepted | 27 Nov 2026 |
 | [ADR-0005](./0005-shared-brand.md) | Share one brand across the Bach Widy sites | Accepted | 30 Nov 2026 |
 | [ADR-0006](./0006-interactive-data-pages.md) | Build interactive data pages as React pages | Accepted | 30 Nov 2026 |
+| [ADR-0007](./0007-phase-2-information-architecture.md) | Use a Diátaxis folder layout under docs for Phase 2 | Accepted | 3 Dec 2026 |

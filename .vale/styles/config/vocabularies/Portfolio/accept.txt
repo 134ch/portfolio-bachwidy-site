@@ -69,3 +69,8 @@ Tryapt
 Verisk
 Wolters
 cvscored
+Madalex
+Firecrawl
+Jina
+Brevo
+Deionizing
