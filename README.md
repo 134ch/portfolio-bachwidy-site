@@ -29,7 +29,7 @@ The site opens at `http://localhost:3000`.
 npm run build
 ```
 
-The static site is written to `build/`. The build fails on broken links.
+The static site is written to `build/`, with the API data in `build/api-data/`. The build fails on broken links.
 
 ## Structure
 
@@ -39,8 +39,12 @@ The static site is written to `build/`. The build fails on broken links.
 | `docs/about-this-build/` | Documentation plan, style guide, content inventory |
 | `docs/adr/` | Decision records |
 | `docs/build-log/` | One entry per work session |
+| `docs/api/` | API overview, quickstart, reference, errors and testing guide |
+| `api/` | OpenAPI 3.1 file (`openapi.yaml`) and the Bruno test collection (`bruno/`) |
+| `worker/` | The Cloudflare Worker that serves `/api/v1` ([ADR-0009](./docs/adr/0009-read-only-api.md)) |
+| `scripts/` | Build and check scripts: API data, page links |
 | `src/` | Home page and theme styling |
-| `.github/` | Pull request template |
+| `.github/` | Pull request template and the CI and API smoke test workflows |
 
 ## Contributing
 

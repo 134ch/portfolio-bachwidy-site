@@ -1,0 +1,22 @@
+meta {
+  name: Error - unknown page
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/pages/no-such-page
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq page_not_found
+}
+
+tests {
+  test("sends the expected headers", function() {
+    expect(res.getHeader("cache-control")).to.equal("no-store");
+  });
+}

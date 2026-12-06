@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "docusaurus build",
+    "build": "docusaurus build && node scripts/build-api-data.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -13,7 +13,11 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
-    "check:page-links": "node scripts/check-page-links.mjs"
+    "check:page-links": "node scripts/check-page-links.mjs",
+    "dev:api": "wrangler dev --port 8787",
+    "lint:api": "redocly lint api/openapi.yaml",
+    "test:api:local": "cd api/bruno && bru run --env local",
+    "test:api": "cd api/bruno && bru run --env production"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
@@ -30,8 +34,12 @@
     "@docusaurus/module-type-aliases": "3.10.1",
     "@docusaurus/tsconfig": "3.10.1",
     "@docusaurus/types": "3.10.1",
+    "@redocly/cli": "^2.87.0",
     "@types/react": "^19.0.0",
-    "typescript": "~6.0.2"
+    "@usebruno/cli": "^3.5.3",
+    "gray-matter": "^4.0.3",
+    "typescript": "~6.0.2",
+    "wrangler": "^4.171.0"
   },
   "browserslist": {
     "production": [

@@ -1,0 +1,22 @@
+meta {
+  name: Error - write method
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/pages
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 405
+  res.body.error.code: eq method_not_allowed
+}
+
+tests {
+  test("sends the expected headers", function() {
+    expect(res.getHeader("allow")).to.equal("GET, HEAD, OPTIONS");
+  });
+}

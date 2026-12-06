@@ -97,6 +97,7 @@ const config: Config = {
           label: 'Research',
           position: 'left',
         },
+        {to: '/docs/api/', label: 'API', position: 'left'},
         {to: '/docs/services', label: 'Services', position: 'left'},
         {to: '/docs/contact', label: 'Contact', position: 'left'},
         {
@@ -137,6 +138,7 @@ const config: Config = {
           items: [
             {label: 'Docs tools in job listings', to: '/docs/research/technical-writer-tools-2026'},
             {label: 'Listings explorer', to: '/research/listings'},
+            {label: 'API', to: '/docs/api/'},
           ],
         },
         {

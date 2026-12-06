@@ -61,7 +61,7 @@ The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-spe
 | Research (`research/` and `/research/listings`) | Live (30 Nov 2026) | Between Phases 1 and 2 |
 | About this build (`about-this-build/`, including IA and templates) | Live | Phase 0 (expanded Phase 2) |
 | Decision records and build log (`adr/`, `build-log/`) | Live | Phase 0 onward |
-| API | Planned | Phase 3 |
+| API (`api/` and `/api/v1`) | Live | Phase 3 |
 | MCP | Planned | Phase 4 |
 
 ## Constraints
@@ -78,8 +78,8 @@ The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-spe
 
 ## Open questions
 
-As of 6 Dec 2026, Phase 2 is closed: every planned Content MVP page is live, and every page is linked to related pages ([ADR-0008](../adr/0008-writing-index-and-page-links.md)). The open items are:
+As of 6 Dec 2026, Phase 2 is closed and the Phase 3 API is live at [`/api/v1`](../api/index.md). In Phase 2, every planned Content MVP page went live, and every page was linked to related pages ([ADR-0008](../adr/0008-writing-index-and-page-links.md)). The open items are:
 
 - Success measures beyond the phase checks. Bach sets these.
 - Which backlog case studies in the [content inventory](./content-inventory.md) to write next. Each needs source material or a go-ahead from Bach.
-- Phase 3: the read-only API that serves the same Markdown content as JSON.
+- Phase 4: the MCP server, built on the same data and Worker as the API ([ADR-0009](../adr/0009-read-only-api.md)).

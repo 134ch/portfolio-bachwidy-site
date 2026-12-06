@@ -1,6 +1,6 @@
 ---
 title: Contact
-sidebar_position: 9
+sidebar_position: 10
 description: How to reach Bachtiar Widyantoro by email, a booked call or LinkedIn, and what to send for each kind of request.
 ---
 

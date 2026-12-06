@@ -1,6 +1,6 @@
 ---
 title: Services
-sidebar_position: 8
+sidebar_position: 9
 description: What you can hire Bachtiar Widyantoro for, what each service includes, and its price as of 6 Dec 2026.
 ---
 

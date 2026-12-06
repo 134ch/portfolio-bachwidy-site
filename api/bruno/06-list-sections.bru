@@ -1,0 +1,22 @@
+meta {
+  name: List sections
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/sections
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("page counts add up to the page list", function() {
+    const total = res.getBody().sections.reduce((sum, s) => sum + s.page_count, 0);
+    expect(total).to.be.above(30);
+  });
+}

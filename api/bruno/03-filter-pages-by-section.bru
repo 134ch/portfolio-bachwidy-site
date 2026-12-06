@@ -1,0 +1,27 @@
+meta {
+  name: Filter pages by section
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/pages?section=adr
+  body: none
+  auth: none
+}
+
+params:query {
+  section: adr
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("returns only decision records section pages", function() {
+    const pages = res.getBody().pages;
+    expect(pages.length).to.be.above(0);
+    for (const page of pages) expect(page.section).to.equal("adr");
+  });
+}

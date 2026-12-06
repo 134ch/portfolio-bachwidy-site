@@ -1,0 +1,435 @@
+openapi: 3.1.0
+info:
+  title: docs.bachwidy.site API
+  version: 1.0.0
+  summary: Read-only access to the pages of docs.bachwidy.site.
+  description: |
+    The API serves the same Markdown pages as the website, as JSON. It is built
+    from the repository at deploy time, so it always matches the live site.
+
+    The API is read-only, needs no key, and allows requests from any origin
+    (CORS). Each IP address can make 60 requests a minute; past that the API
+    returns `429` with a `Retry-After` header. Successful responses can be
+    cached for 5 minutes.
+
+    Guides: https://docs.bachwidy.site/docs/api/
+  contact:
+    name: Bachtiar Widyantoro
+    email: hello@bachwidy.site
+    url: https://docs.bachwidy.site/docs/contact
+  license:
+    name: Content copyright Bachtiar Widyantoro
+    url: https://docs.bachwidy.site/docs/about
+# The API is public and needs no key. An empty list says so explicitly.
+security: []
+servers:
+  - url: https://docs.bachwidy.site/api/v1
+    description: Production
+tags:
+  - name: Discovery
+    description: What the API offers.
+  - name: Pages
+    description: The documentation pages, as summaries or in full.
+  - name: Search
+    description: Find pages by words in their title, summary or text.
+paths:
+  /:
+    get:
+      tags: [Discovery]
+      operationId: getApiIndex
+      summary: Get the API index
+      description: Returns the API version and a list of its endpoints.
+      responses:
+        '200':
+          description: The API index.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiIndex'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /pages:
+    get:
+      tags: [Pages]
+      operationId: listPages
+      summary: List pages
+      description: |
+        Returns a summary of every page, sorted by id. Filter by `section`,
+        `type` or both. An unknown filter value returns `400` with the allowed
+        values in the message.
+      parameters:
+        - name: section
+          in: query
+          description: Return only pages in this section.
+          required: false
+          schema:
+            $ref: '#/components/schemas/SectionId'
+        - name: type
+          in: query
+          description: Return only pages of this content type.
+          required: false
+          schema:
+            $ref: '#/components/schemas/ContentType'
+      responses:
+        '200':
+          description: The matching pages.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageList'
+              example:
+                count: 1
+                generated_at: '2026-12-06T14:18:16.249Z'
+                pages:
+                  - id: guides.run-docs-checks-locally
+                    title: Run the documentation checks locally
+                    summary: How-to guide for running the Docusaurus build, TypeScript check, markdownlint, Vale, and lychee checks locally before opening a pull request.
+                    section: guides
+                    type: how-to
+                    url: https://docs.bachwidy.site/docs/guides/run-docs-checks-locally
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /pages/{id}:
+    get:
+      tags: [Pages]
+      operationId: getPage
+      summary: Get a page
+      description: |
+        Returns one page with its headings, the pages it links to and its full
+        Markdown, without the frontmatter.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: |
+            The page id: its path under `docs/` with dots in place of slashes,
+            and without the number prefixes the site removes from URLs. Get ids
+            from `GET /pages`.
+          schema:
+            type: string
+            pattern: '^[a-z0-9][a-z0-9.-]*$'
+          example: research.tools-ranking
+      responses:
+        '200':
+          description: The page.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [page]
+                properties:
+                  page:
+                    $ref: '#/components/schemas/Page'
+        '404':
+          $ref: '#/components/responses/PageNotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /sections:
+    get:
+      tags: [Pages]
+      operationId: listSections
+      summary: List sections
+      description: Returns each section of the site with the number of pages in it.
+      responses:
+        '200':
+          description: The sections.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SectionList'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /search:
+    get:
+      tags: [Search]
+      operationId: searchPages
+      summary: Search pages
+      description: |
+        Returns pages that contain every word in `q`, best match first. A word
+        in the title counts most, then the summary, then the text. Matching
+        ignores case and also matches inside longer words.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: One or more words, separated by spaces. At least 2 characters.
+          schema:
+            type: string
+            minLength: 2
+          example: vale
+        - name: limit
+          in: query
+          required: false
+          description: The most results to return.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+      responses:
+        '200':
+          description: The search results. `count` is the number of matches before `limit` is applied.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResults'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /openapi.yaml:
+    get:
+      tags: [Discovery]
+      operationId: getOpenApi
+      summary: Get this OpenAPI description
+      description: Returns this file.
+      responses:
+        '200':
+          description: The OpenAPI description in YAML.
+          content:
+            application/yaml:
+              schema:
+                type: string
+        '429':
+          $ref: '#/components/responses/RateLimited'
+components:
+  headers:
+    CacheControl:
+      description: Successful responses can be cached for 5 minutes. Errors are not cached.
+      schema:
+        type: string
+        example: public, max-age=300
+    RetryAfter:
+      description: Seconds to wait before the next request.
+      schema:
+        type: integer
+        example: 60
+  responses:
+    InvalidParameter:
+      description: A query parameter is missing or has a value the API doesn't accept.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              status: 400
+              code: invalid_parameter
+              message: 'Unknown section "blog". Allowed values: about-this-build, adr, api, articles, build-log, case-studies, guides, research, site.'
+    PageNotFound:
+      description: No page has this id.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              status: 404
+              code: page_not_found
+              message: 'No page has the id "tools-ranking". List ids with GET /api/v1/pages.'
+    RateLimited:
+      description: The IP address made more than 60 requests in a minute.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              status: 429
+              code: rate_limited
+              message: Too many requests. The limit is 60 requests a minute per IP address.
+  schemas:
+    SectionId:
+      type: string
+      description: A section of the site. `site` holds the top-level pages such as About and Services.
+      enum: [site, case-studies, guides, articles, research, api, about-this-build, adr, build-log]
+    ContentType:
+      type: string
+      description: The content type of a page, following the site's information architecture.
+      enum: [explanation, tutorial, reference, how-to, case-study, article, decision-record, build-log, template]
+    PageSummary:
+      type: object
+      required: [id, title, summary, section, type, url]
+      properties:
+        id:
+          type: string
+          description: The page id, used in `GET /pages/{id}`.
+          example: research.tools-ranking
+        title:
+          type: string
+          example: Docs tool ranking
+        summary:
+          type: string
+          description: The page description, or its first paragraph when it has none.
+        section:
+          $ref: '#/components/schemas/SectionId'
+        type:
+          $ref: '#/components/schemas/ContentType'
+        url:
+          type: string
+          format: uri
+          description: The page on the website.
+    Page:
+      allOf:
+        - $ref: '#/components/schemas/PageSummary'
+        - type: object
+          required: [source_path, edit_url, headings, links_to, markdown]
+          properties:
+            source_path:
+              type: string
+              description: The Markdown file in the repository.
+              example: docs/research/tools-ranking.md
+            edit_url:
+              type: string
+              format: uri
+              description: The file on GitHub.
+            headings:
+              type: array
+              description: The level 2 and level 3 headings, in order.
+              items:
+                type: object
+                required: [level, text]
+                properties:
+                  level:
+                    type: integer
+                    enum: [2, 3]
+                  text:
+                    type: string
+            links_to:
+              type: array
+              description: Ids of the other pages this page links to.
+              items:
+                type: string
+            markdown:
+              type: string
+              description: The page body in Markdown, without frontmatter.
+    PageList:
+      type: object
+      required: [count, generated_at, pages]
+      properties:
+        count:
+          type: integer
+        generated_at:
+          type: string
+          format: date-time
+          description: When the data was built from the repository.
+        pages:
+          type: array
+          items:
+            $ref: '#/components/schemas/PageSummary'
+    SectionList:
+      type: object
+      required: [count, generated_at, sections]
+      properties:
+        count:
+          type: integer
+        generated_at:
+          type: string
+          format: date-time
+        sections:
+          type: array
+          items:
+            type: object
+            required: [id, label, page_count]
+            properties:
+              id:
+                $ref: '#/components/schemas/SectionId'
+              label:
+                type: string
+                example: Decision records
+              page_count:
+                type: integer
+    SearchResults:
+      type: object
+      required: [query, count, results]
+      properties:
+        query:
+          type: string
+        count:
+          type: integer
+          description: All matches, before `limit` is applied.
+        results:
+          type: array
+          items:
+            type: object
+            required: [id, title, url, score, snippet]
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              url:
+                type: string
+                format: uri
+              score:
+                type: integer
+                description: Higher is a better match. Compare scores only within one response.
+              snippet:
+                type: string
+                description: Up to about 160 characters of text around the first word of the query.
+    ApiIndex:
+      type: object
+      required: [name, version, description, documentation, openapi, endpoints]
+      properties:
+        name:
+          type: string
+        version:
+          type: string
+        description:
+          type: string
+        documentation:
+          type: string
+          format: uri
+        openapi:
+          type: string
+          format: uri
+        endpoints:
+          type: array
+          items:
+            type: object
+            required: [method, path, description]
+            properties:
+              method:
+                type: string
+              path:
+                type: string
+              description:
+                type: string
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [status, code, message]
+          properties:
+            status:
+              type: integer
+              description: The HTTP status code.
+            code:
+              type: string
+              description: A stable, machine-readable error code.
+              enum: [invalid_parameter, page_not_found, not_found, method_not_allowed, rate_limited, internal_error]
+            message:
+              type: string
+              description: What went wrong and how to fix it.

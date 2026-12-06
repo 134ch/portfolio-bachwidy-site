@@ -1,0 +1,31 @@
+meta {
+  name: Search
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/search?q=vale&limit=3
+  body: none
+  auth: none
+}
+
+params:query {
+  q: vale
+  limit: 3
+}
+
+assert {
+  res.status: eq 200
+  res.body.query: eq vale
+}
+
+tests {
+  test("returns at most 3 results, best first", function() {
+    const body = res.getBody();
+    expect(body.results.length).to.be.at.most(3);
+    expect(body.count).to.be.at.least(body.results.length);
+    const scores = body.results.map(r => r.score);
+    expect(scores).to.deep.equal([...scores].sort((a, b) => b - a));
+  });
+}
