@@ -58,7 +58,7 @@ const config: Config = {
           // Markdown also works on GitHub and in a Confluence sync.
           beforeDefaultRemarkPlugins: [remarkGithubAdmonitionsToDirectives],
         },
-        // The blog starts in Phase 2 (content MVP).
+        // Articles live under docs/ instead of the blog plugin (ADR-0007).
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
@@ -86,23 +86,19 @@ const config: Config = {
           label: 'Docs',
         },
         {to: '/docs/about', label: 'About', position: 'left'},
+        {to: '/docs/writing-and-sites', label: 'Writing and sites', position: 'left'},
         {
           to: '/docs/case-studies/markdown-converters-benchmark',
           label: 'Case studies',
           position: 'left',
         },
         {
-          to: '/docs/guides/run-docs-checks-locally',
-          label: 'Guides',
-          position: 'left',
-        },
-        {to: '/docs/articles', label: 'Articles', position: 'left'},
-        {
           to: '/docs/research/technical-writer-tools-2026',
           label: 'Research',
           position: 'left',
         },
-        {to: '/research/listings', label: 'Listings explorer', position: 'left'},
+        {to: '/docs/services', label: 'Services', position: 'left'},
+        {to: '/docs/contact', label: 'Contact', position: 'left'},
         {
           href: 'https://github.com/134ch/portfolio-bachwidy-site',
           label: 'GitHub',
@@ -118,6 +114,8 @@ const config: Config = {
           items: [
             {label: 'Start here', to: '/docs/intro'},
             {label: 'About', to: '/docs/about'},
+            {label: 'Services', to: '/docs/services'},
+            {label: 'Contact', to: '/docs/contact'},
             {label: 'Documentation plan', to: '/docs/about-this-build/docs-plan'},
             {label: 'Style guide', to: '/docs/about-this-build/style-guide'},
           ],
@@ -131,6 +129,7 @@ const config: Config = {
             },
             {label: 'Guides', to: '/docs/guides/run-docs-checks-locally'},
             {label: 'Articles', to: '/docs/articles'},
+            {label: 'All writing and sites', to: '/docs/writing-and-sites'},
           ],
         },
         {

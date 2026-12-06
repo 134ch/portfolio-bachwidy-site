@@ -77,3 +77,8 @@ You should see `<expected output or zero errors>`.
 ## Live example
 
 Read [Run docs checks locally](../../guides/run-docs-checks-locally.md) to see this template applied to running the site's Docusaurus, `markdownlint-cli2`, and Vale checks before opening a pull request.
+
+## Related pages
+
+- [Case study template](./case-study-template.md): the template for evidence-backed write-ups.
+- [Style guide](../style-guide.md): the writing rules every template follows.

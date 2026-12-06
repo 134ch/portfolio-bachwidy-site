@@ -164,3 +164,9 @@ The top 12 tools by period:
 | Oxygen XML | 0 | 14 | 1 |
 
 GitHub is the only tool with real counts before 2026, and those come from Hacker News hiring comments. To rank the tools for one year or one region, filter the [listings explorer](pathname:///research/listings).
+
+## Related pages
+
+- [Docs tools in 1,003 job listings](./technical-writer-tools-2026.md): the overview of this research.
+- [Required or nice to have](./required-vs-nice-to-have.md): what a mention does and doesn't mean.
+- [US, EU and UK listings](./regions.md): the same counts split by region.

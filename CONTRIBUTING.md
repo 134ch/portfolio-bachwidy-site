@@ -34,7 +34,7 @@ Every pull request runs four checks in GitHub Actions (`.github/workflows/docs-c
 
 | Check | Tool | Fails on | Config |
 | --- | --- | --- | --- |
-| Build site | Docusaurus, TypeScript | Build errors, broken internal links, type errors | `docusaurus.config.ts` |
+| Build site | Docusaurus, TypeScript, page link script | Build errors, broken internal links, type errors, pages with fewer than 2 links out or no link in | `docusaurus.config.ts`, `scripts/check-page-links.mjs` |
 | Markdown lint | markdownlint-cli2 | Any rule violation | `.markdownlint-cli2.jsonc` |
 | Prose style | Vale | Errors only. Warnings and suggestions show as annotations | `.vale.ini`, `.vale/styles/House/` |
 | External links | lychee | Dead external links | `lychee.toml` |
@@ -43,6 +43,7 @@ Run the same checks locally before you push:
 
 ```bash
 npm run build
+npm run check:page-links
 npx markdownlint-cli2
 vale sync && vale docs README.md CONTRIBUTING.md
 ```

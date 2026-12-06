@@ -13,15 +13,18 @@ The `docs/` directory follows a top-to-bottom order tailored to visitors: first 
 | --- | --- | --- | --- | --- |
 | `docs/intro.md` | Start here | 1 | Explanation | Entry point with navigation links and current build phase |
 | `docs/about.md` | About | 2 | Explanation | Background on Bachtiar Widyantoro and what this site demonstrates |
-| `docs/case-studies/` | Case studies | 3 | Case study | Evidence-backed project write-ups and benchmarks |
-| `docs/guides/` | How-to guides | 4 | How-to guide | Step-by-step instructions for a concrete task |
-| `docs/articles/` | Articles | 5 | Article, Reference | Long-form essays and an index of published pieces |
-| `docs/research/` | Research | 6 | Reference, Explanation | Job-market dataset analysis, rankings, and methodology |
-| `docs/about-this-build/` | About this build | 7 | Explanation, Reference | Documentation plan, style guide, inventory, IA, and templates |
-| `docs/adr/` | Decision records | 8 | Decision record | Architecture and tooling choices with options and consequences |
-| `docs/build-log/` | Build log | 9 | Build log entry | Session-by-session record of changes and verification results |
+| `docs/writing-and-sites.md` | All writing and sites | 3 | Reference | One list of every published article and public site |
+| `docs/case-studies/` | Case studies | 4 | Case study | Evidence-backed project write-ups and benchmarks |
+| `docs/guides/` | Guides | 5 | How-to guide | Step-by-step instructions for a concrete task |
+| `docs/articles/` | Articles | 6 | Article, Reference | Articles hosted on this site |
+| `docs/research/` | Research | 7 | Reference, Explanation | Job-market dataset analysis, rankings, and methodology |
+| `docs/services.md` | Services | 8 | Reference | What Bach offers, with prices and an as-of date |
+| `docs/contact.md` | Contact | 9 | Reference | Contact routes for each kind of request |
+| `docs/about-this-build/` | About this build | 10 | Explanation, Reference | Documentation plan, style guide, inventory, IA, and templates |
+| `docs/adr/` | Decision records | 11 | Decision record | Architecture and tooling choices with options and consequences |
+| `docs/build-log/` | Build log | 12 | Build log entry | Session-by-session record of changes and verification results |
 
-This ordering separates reader-facing samples (`about.md`, `case-studies/`, `guides/`, `articles/`, `research/`) from process documentation (`about-this-build/`, `adr/`, `build-log/`). A hiring manager or client reaches proof of work in the first three selections while the build history stays one scroll below.
+This ordering separates reader-facing pages (`about.md`, `writing-and-sites.md`, `case-studies/`, `guides/`, `articles/`, `research/`, `services.md`, `contact.md`) from process documentation (`about-this-build/`, `adr/`, `build-log/`). A hiring manager or client reaches a list of all published work in the first three selections while the build history stays one scroll below.
 
 ## Automatic sidebar generation
 
@@ -46,13 +49,19 @@ When a topic needs two angles, it splits into two linked pages instead of one hy
 
 Use the [case study template](./templates/case-study-template.md), [how-to guide template](./templates/how-to-template.md), and [article template](./templates/article-template.md) to keep new pages aligned with these boundaries.
 
+## Links between pages
+
+The sidebar shows where a page sits, but links in the text show how pages relate. Every page links to at least 2 related pages and is linked from at least 1, and most pages end with a **Related pages** section.
+
+The **Build site** job enforces this with `scripts/check-page-links.mjs`, decided in [ADR-0008](../adr/0008-writing-index-and-page-links.md). A page that would be an island fails the build until it is connected.
+
 ## Why everything lives under docs
 
 Storing all written pages under `docs/` instead of splitting articles into the Docusaurus `blog` plugin puts every page under one build pipeline and all four CI checks. As documented in [ADR-0007](../adr/0007-phase-2-information-architecture.md), `blog` remains disabled in `docusaurus.config.ts`.
 
 Every `.md` file in `docs/` is verified on every pull request by four automated jobs:
 
-1. **Docusaurus build and TypeScript check**: `npm run build` and `npx tsc` reject broken internal links (`onBrokenLinks: 'throw'`).
+1. **Docusaurus build and TypeScript check**: `npm run build` and `npx tsc` reject broken internal links (`onBrokenLinks: 'throw'`), and `npm run check:page-links` rejects pages with too few links.
 2. **Markdown lint**: `markdownlint-cli2` enforces consistent heading levels, fenced code block languages, and formatting across `docs/**/*.md`.
 3. **Prose style**: Vale checks `docs/` against the Microsoft base style and house rules in `.vale/styles/House/`.
 4. **External links**: `lychee` scans `docs/**/*.md` for dead external URLs.

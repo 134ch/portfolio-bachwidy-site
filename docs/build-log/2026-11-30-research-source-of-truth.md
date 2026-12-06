@@ -48,3 +48,9 @@ Turn the research page into the source of truth for the job listings data. The f
 ## Next
 
 - Link the explorer from the LinkedIn article when it is published.
+
+## Related pages
+
+- [ADR-0006](../adr/0006-interactive-data-pages.md): why the explorer is a React page.
+- [Method and sources](../research/method-and-sources.md): the counting rules this session wrote down.
+- [Research page and shared brand](./2026-11-30-research-page.md): the first version of the research page.

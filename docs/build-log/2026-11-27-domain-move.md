@@ -34,3 +34,8 @@ Move the live site from `portfolio.bachwidy.site` to `docs.bachwidy.site`. See [
 ## Next
 
 Set up the Jira project, then Phase 1.
+
+## Related pages
+
+- [ADR-0003](../adr/0003-domain.md): the decision behind this move.
+- [Phase 1 CI checks](./2026-11-27-phase-1-ci-checks.md): the next session.

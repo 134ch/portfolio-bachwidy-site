@@ -43,3 +43,9 @@ Testing conversion output directly shows where ingestion pipelines lose informat
 
 - Published benchmark article (25 Nov 2026, 3,941 words): [I Spent 7 Hours Testing 3 Markdown Converters. Not one scored full mark.](https://www.linkedin.com/pulse/i-spent-7-hours-testing-3-markdown-converters-one-full-widyantoro-rc7oc)
 - HTML test fixtures: [test.bachwidy.site](https://test.bachwidy.site)
+
+## Related pages
+
+- [All writing and sites](../writing-and-sites.md): the LinkedIn article and the test fixtures site behind this case study.
+- [Case study template](../about-this-build/templates/case-study-template.md): the structure this page follows.
+- [Research](../research/technical-writer-tools-2026.md): another dataset-backed piece on this site.

@@ -61,3 +61,8 @@ Most of these listings place the assistant under nice to have or preferred, ofte
 
 - [Jobsprout](https://www.jobsprout.ai/templates/technical-writer-resume-example) counted 20 listings from 12 employers in November 2026: technical writing in 70%, editing in 35%, Markdown in 25% and Microsoft Office in 20%. The sample is small, so read it as support for the pattern above, not as a ranking. Read on 26 Nov 2026.
 - [Cherryleaf](https://www.cherryleaf.com/2026/10/uk-software-technical-writer-skills/) found that UK software listings expect writers to read code more often than to write it, and to know CI/CD and automated checks in the more technical roles. Published 15 Oct 2026.
+
+## Related pages
+
+- [API documentation roles](./api-documentation-roles.md): the tool stack in API-focused listings.
+- [Docs tool ranking](./tools-ranking.md): how often each docs tool appears.

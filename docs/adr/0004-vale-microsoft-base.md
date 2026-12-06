@@ -27,3 +27,9 @@ Running Microsoft over the existing pages gave 48 errors before tuning. Most cam
 
 - Switching to Google is one line in `.vale.ini` (`Packages` and `BasedOnStyles`) plus retuning.
 - Warnings and suggestions do not fail the check, so they need reading in each pull request.
+
+## Related pages
+
+- [Style guide](../about-this-build/style-guide.md): the house rules that sit on top of the Microsoft base.
+- [Phase 1 CI checks](../build-log/2026-11-27-phase-1-ci-checks.md): how Vale was tuned on the first pages.
+- [Run the documentation checks locally](../guides/run-docs-checks-locally.md): how to run Vale yourself.

@@ -76,3 +76,8 @@ description: "<One-sentence summary of what was tested or built and the measured
 ## Live example
 
 Read the [Markdown converters benchmark case study](../../case-studies/markdown-converters-benchmark.md) to see this structure applied to a 12-page, 36-question comparison of Markdown conversion tools.
+
+## Related pages
+
+- [How-to guide template](./how-to-template.md): the template for step-by-step pages.
+- [Article template](./article-template.md): the template for long-form pages.
