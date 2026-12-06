@@ -59,3 +59,9 @@ The sources below are published reviews, not counts from this data. They explain
 - [Traecta](https://traecta.com/technical-writer) reports about 239 open German roles on StepStone and says DITA and XML remain the standard for regulated, multi-language documentation in manufacturing and engineering. Read on 26 Nov 2026.
 - [IndoEuroBridge](https://indoeurobridge.com/technical-writer-jobs-europe.html) lists Berlin, Amsterdam and Dublin as software hubs and Munich and Stuttgart as machinery and automotive hubs. Updated 18 Nov 2026.
 - [Cherryleaf](https://www.cherryleaf.com/2026/10/uk-software-technical-writer-skills/) reviewed UK software vacancies and found the same docs-as-code shift as in the US, while Flare and DITA still matter in larger enterprises. Published 15 Oct 2026.
+
+## Related pages
+
+- [Docs tools in 1,003 job listings](./technical-writer-tools-2026.md): the overview of this research.
+- [Docs tool ranking](./tools-ranking.md): the counts across all regions.
+- [Method and sources](./method-and-sources.md): where each listing came from.

@@ -78,3 +78,9 @@ Lesson: when a check fails, find the line that says why before changing the rule
 - Turn on branch protection so `main` only accepts pull requests with passing checks. This changes repository settings, so it waits for Bach's go-ahead.
 - Set up the Jira project once the Atlassian site is reachable.
 - Brainstorm the site's content before Phase 2.
+
+## Related pages
+
+- [ADR-0004](../adr/0004-vale-microsoft-base.md): the Vale base style chosen in this session.
+- [Run the documentation checks locally](../guides/run-docs-checks-locally.md): the same checks as a how-to guide.
+- [Branch protection closes Phase 1](./2026-11-30-phase-1-branch-protection.md): the session that finished Phase 1.

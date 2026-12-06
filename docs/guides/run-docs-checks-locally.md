@@ -26,6 +26,14 @@ npm run build
 npx tsc
 ```
 
+Then check that every page is connected to the rest of the site. The script fails if a page links to fewer than 2 other pages, or if no page links to it, and it names each page to fix.
+
+```bash
+npm run check:page-links
+```
+
+A passing run prints `Page link check passed` with the number of pages checked.
+
 ## 2. Lint Markdown syntax
 
 Run `markdownlint-cli2` to check all Markdown files against `.markdownlint-cli2.jsonc`. This verifies formatting across `docs/**/*.md` and root `*.md` files.
@@ -65,3 +73,9 @@ Quoted text that triggers a rule on purpose.
 
 > [!TIP]
 > Keep `<!-- vale off -->` blocks as small as possible, or disable only the specific rule such as `<!-- vale House.ClickHere = NO -->`, so the rest of the page stays checked.
+
+## Related pages
+
+- [Phase 1 CI checks](../build-log/2026-11-27-phase-1-ci-checks.md): the build log entry where these checks were set up.
+- [ADR-0004](../adr/0004-vale-microsoft-base.md): why Vale uses the Microsoft style as its base.
+- [Style guide](../about-this-build/style-guide.md): the rules Vale enforces.

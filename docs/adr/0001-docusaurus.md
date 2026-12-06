@@ -39,3 +39,9 @@ Use Docusaurus 3.10.1 with TypeScript configuration. Turn on the `future.v4` fla
 - [Material for MkDocs maintenance notice](https://github.com/squidfunk/mkdocs-material/issues/8523)
 - [Zensical roadmap](https://zensical.org/about/roadmap/)
 - [Starlight plugins and integrations](https://starlight.astro.build/resources/plugins)
+
+## Related pages
+
+- [ADR-0002](./0002-hosting.md): where the Docusaurus build is hosted.
+- [Phase 0 foundations](../build-log/2026-11-27-phase-0-foundations.md): the build log entry where the site was scaffolded.
+- [Docs tool ranking](../research/tools-ranking.md): how often employers name each docs tool.

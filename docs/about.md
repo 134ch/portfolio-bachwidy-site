@@ -35,3 +35,10 @@ You can review Bach's live sites, public repository, and published samples throu
 - Source repository for this site: [portfolio-bachwidy-site on GitHub](https://github.com/134ch/portfolio-bachwidy-site)
 - LinkedIn profile: [Bachtiar Widyantoro on LinkedIn](https://www.linkedin.com/in/bachwidy/)
 - Email: [hello@bachwidy.site](mailto:hello@bachwidy.site)
+
+## Related pages
+
+- [All writing and sites](./writing-and-sites.md): every article and live site in one list.
+- [Services](./services.md): what you can hire Bach for.
+- [Contact](./contact.md): how to reach him.
+- [Markdown converters benchmark](./case-studies/markdown-converters-benchmark.md): a worked example of his test-first method.

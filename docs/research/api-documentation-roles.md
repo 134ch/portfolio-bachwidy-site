@@ -39,3 +39,8 @@ For US context, the [Bureau of Labor Statistics](https://www.bls.gov/ooh/media-a
 
 - [Tryapt, API Writer](https://www.tryapt.ai/careers/api-writer) lists Git, Markdown and the command line as qualifications, OpenAPI or Swagger as familiarity, and Postman as nice to have. Read on 26 Nov 2026.
 - [Cherryleaf, UK software technical writer skills](https://www.cherryleaf.com/2026/10/uk-software-technical-writer-skills/) lists APIs, REST, JSON, authentication and OpenAPI or Swagger among typical requirements. Published 15 Oct 2026.
+
+## Related pages
+
+- [Docs tool ranking](./tools-ranking.md): where API tools rank among all docs tools.
+- [Skills that come with the tools](./adjacent-skills.md): the skills listings name alongside the tools.

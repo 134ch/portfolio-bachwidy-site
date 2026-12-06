@@ -49,10 +49,12 @@ The site follows the Diátaxis split of four documentation types, plus three typ
 
 The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-specific folders ([ADR-0007](../adr/0007-phase-2-information-architecture.md), [Information architecture](./information-architecture.md)).
 
-| Section | Status as of 3 Dec 2026 | Phase |
+| Section | Status as of 6 Dec 2026 | Phase |
 | --- | --- | --- |
 | Start here (`intro.md`) | Live | Phase 0 (updated Phase 2) |
 | About (`about.md`) | Live | Phase 2 |
+| All writing and sites (`writing-and-sites.md`) | Live | Phase 2 |
+| Services and Contact (`services.md`, `contact.md`) | Live | Phase 2 |
 | Case studies (`case-studies/`) | First case study live | Phase 2 |
 | How-to guides (`guides/`) | First guide live | Phase 2 |
 | Articles (`articles/`) | Index and first article live | Phase 2 |
@@ -76,8 +78,8 @@ The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-spe
 
 ## Open questions
 
-As of 3 Dec 2026, the Phase 2 information architecture ([Information architecture](./information-architecture.md)), page templates, and initial Content MVP pages (About, Markdown converters benchmark case study, local docs checks how-to guide, and first article) are live. The open items remaining are:
+As of 6 Dec 2026, Phase 2 is closed: every planned Content MVP page is live, and every page is linked to related pages ([ADR-0008](../adr/0008-writing-index-and-page-links.md)). The open items are:
 
 - Success measures beyond the phase checks. Bach sets these.
-- Which additional case studies from the content inventory to source and write next in Phase 2.
-- When to add the planned Services and Contact pages alongside the Content MVP.
+- Which backlog case studies in the [content inventory](./content-inventory.md) to write next. Each needs source material or a go-ahead from Bach.
+- Phase 3: the read-only API that serves the same Markdown content as JSON.

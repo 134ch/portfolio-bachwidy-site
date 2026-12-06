@@ -40,3 +40,9 @@ Make `main` accept only pull requests that pass the four checks. Until now the c
 ## Next
 
 Phase 1 is done. Before Phase 2, plan the site's content: which case studies come first, and whether a services page is needed at launch.
+
+## Related pages
+
+- [Phase 1 CI checks](./2026-11-27-phase-1-ci-checks.md): the checks that branch protection now requires.
+- [ADR-0007](../adr/0007-phase-2-information-architecture.md): the first Phase 2 decision.
+- [Phase 2 Content MVP](./2026-12-03-phase-2-content-mvp.md): the next phase.

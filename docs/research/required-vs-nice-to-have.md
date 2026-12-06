@@ -38,3 +38,8 @@ Listings usually require a category of tool and accept any product in it, unless
 ## What this means for the counts
 
 A tool's count on the [ranking page](./tools-ranking.md) says how often listings name it, not how often they require it. No public data splits tool mentions into required and nice to have, so any chart that shows such a split per tool would be invented.
+
+## Related pages
+
+- [Docs tools in 1,003 job listings](./technical-writer-tools-2026.md): the overview of this research.
+- [Method and sources](./method-and-sources.md): the counting rules behind these numbers.

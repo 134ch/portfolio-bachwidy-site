@@ -33,3 +33,8 @@ Use the workwith.bachwidy.site palette and type:
 - The palette lives in `src/css/custom.css` and the fonts load from Google Fonts in `docusaurus.config.ts`.
 - Charts and images for articles use the same colors, so a chart on LinkedIn and on this site look the same.
 - A final logo needs only `static/img/logo.svg` and `static/img/favicon.svg` replaced.
+
+## Related pages
+
+- [Research page and shared brand](../build-log/2026-11-30-research-page.md): the build log entry where the brand was applied.
+- [All writing and sites](../writing-and-sites.md): the other Bach Widy sites that share this brand.

@@ -45,6 +45,7 @@ This is version 0 of the rules the writing on this site follows. In Phase 1 it b
 - Use plain CommonMark plus GitHub-style alerts. Do not use MDX components in content pages.
 - Put a language on every code fence.
 - Use relative links between pages.
+- Link every page to at least 2 related pages on this site, and make sure at least 1 other page links to it. Put the links in the text where they help, and end the page with a **Related pages** section. The build job checks this ([ADR-0008](../adr/0008-writing-index-and-page-links.md)).
 - Give every image alt text.
 - Use a table when you compare items across the same attributes.
 
@@ -85,9 +86,16 @@ Vale checks prose on every pull request. It uses the Microsoft style as a base (
 | Active voice | `Microsoft.Passive` | Suggestion |
 | Sentence case headings | `Microsoft.Headings` | Warning |
 
+The page link rule is checked by `scripts/check-page-links.mjs` in the **Build site** job, not by Vale.
+
 Where this guide differs from the Microsoft style:
 
 - Dates are written day month year, for example 27 Nov 2026. `Microsoft.DateFormat` is turned off.
 - Contractions and punctuation inside quotes are not decided yet. Those rules show as suggestions and do not fail a check.
 
 Rules that need judgment stay manual: one content type per page, concrete proof, no invented urgency, and the first sentence stating the point.
+
+## Related pages
+
+- [Run the documentation checks locally](../guides/run-docs-checks-locally.md): how to run Vale and the other checks before a pull request.
+- [Article template](./templates/article-template.md): the style rules applied to a full page.

@@ -40,3 +40,8 @@ A listing that says "Microsoft Office (Word, Excel)" counts for all three rows, 
 - A random sample of 30 Microsoft Word matches was read in full. All 30 were requests for the application.
 
 For context, these were counted with simple word matches and not read by hand: Adobe Acrobat in 75 listings, Google Docs or Google Workspace in 15, and the phrase "word processing" in 28.
+
+## Related pages
+
+- [Docs tool ranking](./tools-ranking.md): the docs tools compared with Office.
+- [Method and sources](./method-and-sources.md): how matches were counted and corrected.

@@ -31,3 +31,9 @@ The repository and the Worker keep the name `portfolio-bachwidy-site`. Renaming 
 - `url` in `docusaurus.config.ts` is `https://docs.bachwidy.site`.
 - Earlier build log entries still mention `portfolio.bachwidy.site`. They are records of what happened then, so they are not rewritten.
 - If links to the old address appear later, a redirect can be added then.
+
+## Related pages
+
+- [Move to docs.bachwidy.site](../build-log/2026-11-27-domain-move.md): the build log entry for this change.
+- [ADR-0002](./0002-hosting.md): the hosting that serves the domain.
+- [All writing and sites](../writing-and-sites.md): every site under bachwidy.site.

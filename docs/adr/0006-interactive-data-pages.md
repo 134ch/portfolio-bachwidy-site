@@ -31,3 +31,8 @@ The first page is the [listings explorer](pathname:///research/listings). It rea
 - Filters are kept in the address, such as `/research/listings?region=EU`, so a research page can link to a filtered view.
 - Markdown pages link to the explorer with `pathname:///`, because the explorer isn't a docs page. These links open in a new tab.
 - `npx tsc` in CI type-checks the page. Vale and markdownlint don't check it, so its interface text is reviewed by hand.
+
+## Related pages
+
+- [Docs tools in 1,003 job listings](../research/technical-writer-tools-2026.md): the research that the explorer serves.
+- [Research source of truth and listings explorer](../build-log/2026-11-30-research-source-of-truth.md): the build log entry for this decision.
