@@ -18,13 +18,14 @@ The `docs/` directory follows a top-to-bottom order tailored to visitors: first 
 | `docs/guides/` | Guides | 5 | How-to guide | Step-by-step instructions for a concrete task |
 | `docs/articles/` | Articles | 6 | Article, Reference | Articles hosted on this site |
 | `docs/research/` | Research | 7 | Reference, Explanation | Job-market dataset analysis, rankings, and methodology |
-| `docs/services.md` | Services | 8 | Reference | What Bach offers, with prices and an as-of date |
-| `docs/contact.md` | Contact | 9 | Reference | Contact routes for each kind of request |
-| `docs/about-this-build/` | About this build | 10 | Explanation, Reference | Documentation plan, style guide, inventory, IA, and templates |
-| `docs/adr/` | Decision records | 11 | Decision record | Architecture and tooling choices with options and consequences |
-| `docs/build-log/` | Build log | 12 | Build log entry | Session-by-session record of changes and verification results |
+| `docs/api/` | API | 8 | Overview, tutorial, reference, how-to guide | Read-only API: overview, quickstart, reference, errors, and testing |
+| `docs/services.md` | Services | 9 | Reference | What Bach offers, with prices and an as-of date |
+| `docs/contact.md` | Contact | 10 | Reference | Contact routes for each kind of request |
+| `docs/about-this-build/` | About this build | 11 | Explanation, Reference | Documentation plan, style guide, inventory, IA, and templates |
+| `docs/adr/` | Decision records | 12 | Decision record | Architecture and tooling choices with options and consequences |
+| `docs/build-log/` | Build log | 13 | Build log entry | Session-by-session record of changes and verification results |
 
-This ordering separates reader-facing pages (`about.md`, `writing-and-sites.md`, `case-studies/`, `guides/`, `articles/`, `research/`, `services.md`, `contact.md`) from process documentation (`about-this-build/`, `adr/`, `build-log/`). A hiring manager or client reaches a list of all published work in the first three selections while the build history stays one scroll below.
+This ordering separates reader-facing pages (`about.md`, `writing-and-sites.md`, `case-studies/`, `guides/`, `articles/`, `research/`, `api/`, `services.md`, `contact.md`) from process documentation (`about-this-build/`, `adr/`, `build-log/`). A hiring manager or client reaches a list of all published work in the first three selections while the build history stays one scroll below.
 
 ## Automatic sidebar generation
 

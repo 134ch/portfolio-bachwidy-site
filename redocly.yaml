@@ -1,0 +1,6 @@
+# Redocly CLI lints api/openapi.yaml with its recommended rules (ADR-0009).
+extends:
+  - recommended
+apis:
+  docs-api:
+    root: api/openapi.yaml

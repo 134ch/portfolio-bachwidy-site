@@ -1,0 +1,26 @@
+meta {
+  name: Get a page
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/pages/research.tools-ranking
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.page.id: eq research.tools-ranking
+}
+
+tests {
+  test("has Markdown, headings and links", function() {
+    const page = res.getBody().page;
+    expect(page.markdown).to.be.a("string").and.not.match(/^---/);
+    expect(page.headings.length).to.be.above(0);
+    expect(page.links_to).to.include("research.technical-writer-tools-2026");
+    expect(page.source_path).to.equal("docs/research/tools-ranking.md");
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: OpenAPI file
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/openapi.yaml
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains openapi: 3.1.0
+}
+
+tests {
+  test("sends the expected headers", function() {
+    expect(res.getHeader("content-type")).to.include("application/yaml");
+  });
+}

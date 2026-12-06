@@ -1,0 +1,20 @@
+meta {
+  name: Error - search term too short
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/search?q=v
+  body: none
+  auth: none
+}
+
+params:query {
+  q: v
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq invalid_parameter
+}

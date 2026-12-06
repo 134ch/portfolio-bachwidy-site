@@ -1,0 +1,28 @@
+meta {
+  name: API index
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("sends the expected headers", function() {
+    expect(res.getHeader("content-type")).to.include("application/json");
+    expect(res.getHeader("access-control-allow-origin")).to.equal("*");
+  });
+
+  test("lists the endpoints", function() {
+    const body = res.getBody();
+    expect(body.version).to.equal("1.0.0");
+    expect(body.endpoints.map(e => e.path)).to.include("/api/v1/pages");
+  });
+}

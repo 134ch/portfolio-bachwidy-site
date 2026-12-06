@@ -22,3 +22,7 @@ yarn-error.log*
 .vale/styles/*
 !.vale/styles/House/
 !.vale/styles/config/
+
+# Wrangler local state and logs
+.wrangler
+wrangler-dev.log

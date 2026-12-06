@@ -1,0 +1,21 @@
+meta {
+  name: Error - invalid filter
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/pages?section=blog
+  body: none
+  auth: none
+}
+
+params:query {
+  section: blog
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq invalid_parameter
+  res.body.error.message: contains Allowed values
+}

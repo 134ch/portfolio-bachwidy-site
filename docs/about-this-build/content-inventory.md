@@ -24,7 +24,7 @@ Last updated: 6 Dec 2026. Items marked "to confirm" need details from Bach. Item
 | Services page | What Bach offers, with prices as of 6 Dec 2026 | [Services](../services.md), sourced from workwith.bachwidy.site | Reference | Phase 2 | Live (6 Dec 2026) |
 | Contact | How to reach Bach | [Contact](../contact.md) | Reference | Phase 2 | Live (6 Dec 2026) |
 | All writing and sites | Every LinkedIn, on-site and industrial article, and every public site under bachwidy.site | [All writing and sites](../writing-and-sites.md) | Reference | Phase 2 | Live (6 Dec 2026) |
-| API reference | `/api/v1/` endpoints | Not built | Reference, tutorial | Phase 3 | Planned |
+| API docs | `/api/v1/` endpoints, quickstart, reference, errors, Bruno collection | [API overview](../api/index.md) | Explanation, tutorial, reference, how-to guide | Phase 3 | Live (6 Dec 2026) |
 | MCP server docs | `/mcp` tools and setup | Not built | Reference, how-to guide, explanation | Phase 4 | Planned |
 
 ## Related pages
