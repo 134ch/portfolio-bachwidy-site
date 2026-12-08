@@ -21,7 +21,7 @@ Put the whole build plan in the repository, so a reader or another agent can see
 
 ## Result
 
-The page link check passed for 50 pages, the build wrote API data for 50 pages, and markdownlint and Vale passed with 0 errors. lychee runs on the pull request.
+The page link check passed for all 51 pages, including this entry, and markdownlint and Vale passed with 0 errors. lychee runs on the pull request.
 
 ## Next
 
