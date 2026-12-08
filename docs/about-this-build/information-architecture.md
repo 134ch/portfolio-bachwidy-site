@@ -1,6 +1,6 @@
 ---
 title: Information architecture
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 This site organizes every content page under `docs/` using the Diátaxis framework plus three content types specific to this portfolio. Keeping all documentation in one folder tree gives readers predictable navigation and ensures every page passes the same automated checks.

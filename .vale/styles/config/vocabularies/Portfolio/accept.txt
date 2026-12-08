@@ -74,3 +74,7 @@ Firecrawl
 Jina
 Brevo
 Deionizing
+cspell
+Excalidraw
+Flameshot
+Crowdin

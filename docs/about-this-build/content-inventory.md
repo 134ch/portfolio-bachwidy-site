@@ -1,6 +1,6 @@
 ---
 title: Content inventory
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 This inventory lists the content that exists or is planned, where it lives now and where it goes on this site. A technical writer builds it before writing, so nothing is rewritten by accident or forgotten.

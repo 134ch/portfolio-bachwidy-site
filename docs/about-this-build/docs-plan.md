@@ -63,6 +63,7 @@ The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-spe
 | Decision records and build log (`adr/`, `build-log/`) | Live | Phase 0 onward |
 | API (`api/` and `/api/v1`) | Live | Phase 3 |
 | MCP | Planned | Phase 4 |
+| Jira and Confluence, DITA sample, launch and daily loop | Planned | Phases 5 to 7 ([roadmap](./roadmap.md)) |
 
 ## Constraints
 
@@ -74,7 +75,8 @@ The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-spe
 
 - Each phase ends with a check of this plan.
 - A change to goals, audience or structure gets a decision record.
-- The handover document in Claude Docs records status between sessions.
+- The [roadmap](./roadmap.md) holds the full phase plan, the toolchain and the skills ledger, and is updated when a phase closes.
+- Day-to-day status between work sessions (blockers, decisions waiting for Bach) lives in a handover note outside this repository, because it can mention clients and other private details.
 
 ## Open questions
 

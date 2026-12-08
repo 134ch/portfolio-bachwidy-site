@@ -1,6 +1,6 @@
 ---
 title: Style guide (v0)
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 This is version 0 of the rules the writing on this site follows. In Phase 1 it becomes automated checks, so every rule below should be something a tool can test or a reviewer can verify.
