@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="rate-limit-and-caching" xml:lang="en-US">
+  <title>Rate limit and caching</title>
+  <shortdesc>Each IP address can send <keyword keyref="rate-limit"/>, and successful responses can be cached for 5 minutes.</shortdesc>
+  <conbody>
+    <section id="limit">
+      <title>Why the limit is approximate</title>
+      <p>Cloudflare counts requests separately in each of its locations, so a client may get a few more requests before the limit applies. When it does, the API returns <codeph>429</codeph> with <codeph>Retry-After: 60</codeph>.</p>
+    </section>
+    <section id="cache">
+      <title>Why a cached copy is safe</title>
+      <p>Successful responses carry <codeph>Cache-Control: public, max-age=300</codeph>. The data changes only when the site deploys, so a copy is at most 5 minutes behind a deploy. Errors carry <codeph>no-store</codeph>, so a fixed request is never answered from a cached error.</p>
+      <p>The <codeph>generated_at</codeph> field in list responses tells you which build you are reading.</p>
+    </section>
+  </conbody>
+</concept>

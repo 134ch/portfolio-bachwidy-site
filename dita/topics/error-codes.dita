@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="error-codes" xml:lang="en-US">
+  <title>Error codes</title>
+  <shortdesc>When a request fails, the API returns an HTTP error status and a JSON body with a stable <codeph>code</codeph> and a readable <codeph>message</codeph>.</shortdesc>
+  <refbody>
+    <section id="format">
+      <title>Error format</title>
+      <codeblock outputclass="language-json">{
+  "error": {
+    "status": 404,
+    "code": "page_not_found",
+    "message": "No page has the id \"tools-ranking\". List ids with GET /api/v1/pages."
+  }
+}</codeblock>
+      <p>Check the <codeph>code</codeph> field in your code. It never changes, while the wording of <codeph>message</codeph> can.</p>
+    </section>
+    <properties id="codes" relcolwidth="1* 3* 5*">
+      <prophead>
+        <proptypehd>Status</proptypehd>
+        <propvaluehd>Code</propvaluehd>
+        <propdeschd>Cause and fix</propdeschd>
+      </prophead>
+      <property>
+        <proptype>400</proptype>
+        <propvalue><codeph>invalid_parameter</codeph></propvalue>
+        <propdesc>A query parameter is missing or out of range. The message names the parameter and the values it accepts.</propdesc>
+      </property>
+      <property>
+        <proptype>404</proptype>
+        <propvalue><codeph>page_not_found</codeph></propvalue>
+        <propdesc>No page has that id. Get the exact ids from <codeph>GET /pages</codeph>.</propdesc>
+      </property>
+      <property>
+        <proptype>404</proptype>
+        <propvalue><codeph>not_found</codeph></propvalue>
+        <propdesc>Nothing is served at that address. Check for a missing <codeph>/v1</codeph>.</propdesc>
+      </property>
+      <property>
+        <proptype>405</proptype>
+        <propvalue><codeph>method_not_allowed</codeph></propvalue>
+        <propdesc>The API is read-only. To suggest a change, open a pull request on <xref keyref="site-repo"/>.</propdesc>
+      </property>
+      <property>
+        <proptype>429</proptype>
+        <propvalue><codeph>rate_limited</codeph></propvalue>
+        <propdesc>Your IP address sent more than <keyword keyref="rate-limit"/>. Wait for the seconds in <codeph>Retry-After</codeph>.</propdesc>
+      </property>
+      <property>
+        <proptype>500</proptype>
+        <propvalue><codeph>internal_error</codeph></propvalue>
+        <propdesc>Something failed on the server. Retry once after a few seconds.</propdesc>
+      </property>
+    </properties>
+  </refbody>
+</reference>

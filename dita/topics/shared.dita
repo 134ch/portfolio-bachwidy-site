@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="shared" xml:lang="en-US">
+  <title>Shared content</title>
+  <body>
+    <p id="no-auth">No account, key or sign-in is needed. Every endpoint accepts <codeph>GET</codeph> and <codeph>HEAD</codeph> and returns JSON in UTF-8.</p>
+    <note id="ids-use-dots" type="tip">A page id uses dots, not slashes, and drops number prefixes. For example, <filepath>docs/adr/0001-docusaurus.md</filepath> has the id <codeph>adr.docusaurus</codeph>.</note>
+    <ul id="prereqs">
+      <li>A terminal with <cmdname>curl</cmdname>. It ships with macOS, Linux and Windows 10 or later.</li>
+      <li>Optional: <cmdname>jq</cmdname>, to make the JSON readable.</li>
+    </ul>
+  </body>
+</topic>

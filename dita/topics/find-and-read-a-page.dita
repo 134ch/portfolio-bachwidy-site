@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="find-and-read-a-page" xml:lang="en-US">
+  <title>Find a page and read its Markdown</title>
+  <shortdesc>Search the docs by word, then read the best match in full.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul conkeyref="shared/prereqs"><li/></ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Search for pages about Vale, the prose linter this site uses.</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">curl -s "https://docs.bachwidy.site/api/v1/search?q=vale&amp;limit=3" | jq '.results[] | {id, title}'</codeblock>
+        </stepxmp>
+        <stepresult>
+          <p>You see up to 3 results, best match first.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Copy the <codeph>id</codeph> of the first result.</cmd>
+        <info>
+          <note conkeyref="shared/ids-use-dots"/>
+        </info>
+      </step>
+      <step>
+        <cmd>Read that page.</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">curl -s https://docs.bachwidy.site/api/v1/pages/guides.run-docs-checks-locally | jq -r '.page.markdown' | head -20</codeblock>
+        </stepxmp>
+        <stepresult>
+          <p>You see the first 20 lines of the page's Markdown. The frontmatter is not included; the title and summary are separate fields.</p>
+        </stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>You can read any page of the site from a script. If you get <codeph>page_not_found</codeph>, the id has a typo.</p>
+    </result>
+  </taskbody>
+</task>

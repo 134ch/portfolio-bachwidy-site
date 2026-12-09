@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>docs.bachwidy.site API guide</title>
+  <topicmeta>
+    <author>Bachtiar Widyantoro</author>
+    <critdates>
+      <created date="2026-12-09"/>
+    </critdates>
+    <prodinfo>
+      <prodname>docs.bachwidy.site</prodname>
+      <vrmlist><vrm version="1"/></vrmlist>
+    </prodinfo>
+  </topicmeta>
+  <!-- Keys: values defined once and used in every topic with keyref. -->
+  <keydef keys="base-url">
+    <topicmeta>
+      <keywords>
+        <keyword>https://docs.bachwidy.site/api/v1</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+  <keydef keys="rate-limit">
+    <topicmeta>
+      <keywords>
+        <keyword>60 requests a minute</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+  <keydef keys="site-repo" href="https://github.com/134ch/portfolio-bachwidy-site" scope="external" format="html">
+    <topicmeta>
+      <linktext>the site's GitHub repository</linktext>
+    </topicmeta>
+  </keydef>
+  <!-- The shared topic holds reusable elements; it is not published on its own. -->
+  <keydef keys="shared" href="topics/shared.dita" processing-role="resource-only"/>
+
+  <topicref href="topics/api-overview.dita" type="concept">
+    <topicref href="topics/make-first-requests.dita" type="task"/>
+    <topicref href="topics/find-and-read-a-page.dita" type="task"/>
+    <topicref href="topics/endpoints.dita" type="reference"/>
+    <topicref href="topics/error-codes.dita" type="reference"/>
+    <topicref href="topics/rate-limit-and-caching.dita" type="concept"/>
+    <topicref href="topics/fix-a-rate-limited-client.dita" type="task"/>
+  </topicref>
+
+  <reltable>
+    <relheader>
+      <relcolspec type="concept"/>
+      <relcolspec type="task"/>
+      <relcolspec type="reference"/>
+    </relheader>
+    <relrow>
+      <relcell><topicref href="topics/api-overview.dita"/></relcell>
+      <relcell><topicref href="topics/make-first-requests.dita"/></relcell>
+      <relcell><topicref href="topics/endpoints.dita"/></relcell>
+    </relrow>
+    <relrow>
+      <relcell><topicref href="topics/rate-limit-and-caching.dita"/></relcell>
+      <relcell><topicref href="topics/fix-a-rate-limited-client.dita"/></relcell>
+      <relcell><topicref href="topics/error-codes.dita"/></relcell>
+    </relrow>
+    <relrow>
+      <relcell/>
+      <relcell><topicref href="topics/find-and-read-a-page.dita"/></relcell>
+      <relcell><topicref href="topics/endpoints.dita"/><topicref href="topics/error-codes.dita"/></relcell>
+    </relrow>
+  </reltable>
+</map>
