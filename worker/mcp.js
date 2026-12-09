@@ -31,7 +31,7 @@ const INSTRUCTIONS =
 // Origin outside this list gets 403, which blocks DNS rebinding from other sites.
 const ALLOWED_ORIGINS = [
   /^https:\/\/docs\.bachwidy\.site$/,
-  /^https:\/\/[a-z0-9-]+\.portfolio-bachwidy-site\.[a-z0-9-]+\.workers\.dev$/,
+  /^https:\/\/([a-z0-9-]+-)?portfolio-bachwidy-site\.[a-z0-9-]+\.workers\.dev$/,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
   /^https:\/\/([a-z0-9-]+\.)?claude\.ai$/,
 ];
