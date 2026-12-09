@@ -35,7 +35,22 @@ const config: Config = {
     // Markdown, are reviewed in the same diff and need no image files.
     mermaid: true,
   },
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    // Local search (Phase 7): the index is built with the site, so search
+    // works without a third-party service or an account.
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        indexBlog: false,
+        docsRouteBasePath: '/docs',
+        explicitSearchResultPath: true,
+        highlightSearchTermsOnTargetPage: false,
+        searchResultLimits: 8,
+      },
+    ],
+  ],
 
   url: 'https://docs.bachwidy.site',
   baseUrl: '/',
@@ -154,6 +169,7 @@ const config: Config = {
           title: 'Process',
           items: [
             {label: 'Build log', to: '/docs/build-log'},
+            {label: 'Changelog', to: '/docs/changelog'},
             {label: 'Decision records', to: '/docs/adr'},
           ],
         },

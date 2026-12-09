@@ -20,7 +20,7 @@ flowchart TB
     end
     subgraph second ["Phases 4 to 7"]
         direction LR
-        p4["4 MCP"]:::now --> p5["5 Jira and Confluence"]:::now --> p6["6 DITA"]:::done --> p7["7 Launch and rhythm"]:::todo
+        p4["4 MCP"]:::now --> p5["5 Jira and Confluence"]:::now --> p6["6 DITA"]:::done --> p7["7 Launch and rhythm"]:::now
     end
     first --> second
     classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
@@ -39,7 +39,7 @@ Green phases are done, blue is in progress, grey has not started.
 | 4 MCP | Read-only `/mcp` server with docs | MCP Inspector lists and calls every tool; each doc step was followed and checked | Built 9 Dec 2026 ([build log](../build-log/2026-12-09-phase-4-mcp.md)). Merged and live the same day. MCP Inspector listed and called all 4 tools against a local Worker; production answered every tool from a browser. Open: MCP Inspector against production, and a person following the Claude and Cursor steps |
 | 5 Jira and Confluence | Real use of both, with an honest decision on syncing | The ADR on the Confluence pattern is merged; evidence (screenshots, exported pages) is saved; no skill is claimed beyond what was done | Started 9 Dec 2026: Jira Free added to the Atlassian site, with a Kanban project whose 8 Epics are these phases. A Confluence space for the build's working notes was set up the same day, with a Jira issues list, a page tree and one template. Bach connected the repository to Jira with the GitHub for Atlassian app the same day, and his first smart commit moved DOCS-14 ([build log](../build-log/2026-12-09-phase-5-smart-commit.md)) |
 | 6 Structured authoring | Learn DITA by building a small set | DITA-OT builds the output from a clean checkout; the comparison article is published | Done 9 Dec 2026: 7 topics and one map build to HTML5 and PDF in CI on every pull request ([DITA sample](./dita-sample.md), [ADR-0011](../adr/0011-dita-sample-with-dita-ot.md)); the [comparison article](../articles/dita-vs-markdown.md) is published as a Claude draft for Bach to rewrite |
-| 7 Launch and rhythm | Public launch and the daily habit | 14 consecutive daily log entries exist | Not started |
+| 7 Launch and rhythm | Public launch and the daily habit | 14 consecutive daily log entries exist | Started 9 Dec 2026: local search, a feedback link on every page and a [changelog](../changelog.md) are live ([build log](../build-log/2026-12-09-phase-7-launch.md)). Open: Cloudflare Web Analytics, the public launch post and 14 daily log entries in a row |
 
 The rebuild of the EULER help-center sample at `/euler` comes after Phase 2 and is not scheduled yet.
 

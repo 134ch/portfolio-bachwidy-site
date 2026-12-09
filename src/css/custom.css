@@ -75,3 +75,56 @@ h3 {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 6px;
 }
+
+/* Feedback link under every docs page (Phase 7). */
+.docs-feedback {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  font-size: 0.9rem;
+}
+
+.docs-feedback p {
+  margin: 0;
+}
+
+/* Keep navigation labels on one line now that the search box shares the bar. */
+@media (min-width: 997px) {
+  .navbar__link {
+    white-space: nowrap;
+  }
+
+  .navbar__item {
+    padding: var(--ifm-navbar-item-padding-vertical) 0.55rem;
+  }
+}
+
+/* Between the mobile menu breakpoint and 1240px, drop the site title and tighten
+   the items so the bar fits on one line. */
+@media (min-width: 997px) and (max-width: 1240px) {
+  .navbar__title {
+    display: none;
+  }
+
+  .navbar__brand {
+    flex-shrink: 0;
+    margin-right: 0.6rem;
+  }
+
+  [class*='searchHintContainer'] {
+    display: none;
+  }
+
+  .navbar__search-input {
+    width: 7rem;
+  }
+
+  .navbar__item {
+    padding: var(--ifm-navbar-item-padding-vertical) 0.4rem;
+  }
+
+  .navbar__link {
+    font-size: 0.875rem;
+  }
+}

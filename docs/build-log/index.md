@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 9 Dec 2026 | [Phase 7 starts with search, feedback and a changelog](./2026-12-09-phase-7-launch.md) | 7 |
 | 9 Dec 2026 | [Phase 6: a DITA sample built with DITA-OT](./2026-12-09-phase-6-dita.md) | 6 |
 | 9 Dec 2026 | [Phase 1: a banned phrase fails the prose check](./2026-12-09-phase-1-banned-phrase.md) | 1 |
 | 9 Dec 2026 | [Phase 5: GitHub connected to Jira and the first smart commit](./2026-12-09-phase-5-smart-commit.md) | 5 |
