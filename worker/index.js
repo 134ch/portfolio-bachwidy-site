@@ -5,10 +5,13 @@
 // scripts/build-api-data.mjs writes to build/api-data/v1/ at build time; this
 // Worker reads it through the ASSETS binding and adds routing, filtering,
 // search, errors, CORS, caching and a rate limit. See ADR-0009 and
-// api/openapi.yaml.
+// api/openapi.yaml. The read-only MCP server at /mcp (ADR-0010) lives in
+// worker/mcp.js and reads the same data.
+
+import {handleMcp} from './mcp.js';
+import {loadData, rankSearch} from './data.js';
 
 const API_VERSION = '1.0.0';
-const DATA_PREFIX = '/api-data/v1';
 const SITE = 'https://docs.bachwidy.site';
 const SEARCH_LIMIT_DEFAULT = 10;
 const SEARCH_LIMIT_MAX = 50;
@@ -20,18 +23,6 @@ const COMMON_HEADERS = {
   'Access-Control-Expose-Headers': 'Retry-After',
   'X-Content-Type-Options': 'nosniff',
 };
-
-// Data never changes within one deployment, so each isolate keeps what it read.
-const cache = new Map();
-
-async function loadData(env, request, path) {
-  if (cache.has(path)) return cache.get(path);
-  const response = await env.ASSETS.fetch(new Request(new URL(DATA_PREFIX + path, request.url)));
-  if (!response.ok) return null;
-  const value = path.endsWith('.json') ? await response.json() : await response.text();
-  cache.set(path, value);
-  return value;
-}
 
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body, null, 2) + '\n', {
@@ -95,14 +86,6 @@ async function listSections(env, request) {
   return json({count: data.sections.length, generated_at: data.generated_at, sections: data.sections});
 }
 
-function snippet(text, term) {
-  const at = text.toLowerCase().indexOf(term);
-  if (at < 0) return text.slice(0, 160);
-  const start = Math.max(0, at - 60);
-  const end = Math.min(text.length, at + 100);
-  return (start > 0 ? '...' : '') + text.slice(start, end).trim() + (end < text.length ? '...' : '');
-}
-
 async function search(env, request, params) {
   const q = (params.get('q') ?? '').trim();
   if (q.length < 2) {
@@ -116,30 +99,8 @@ async function search(env, request, params) {
     }
   }
 
-  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   const data = await loadData(env, request, '/search.json');
-  const results = [];
-  for (const page of data.pages) {
-    const title = page.title.toLowerCase();
-    const summary = page.summary.toLowerCase();
-    const text = page.text.toLowerCase();
-    let score = 0;
-    let all = true;
-    for (const term of terms) {
-      const inTitle = title.includes(term);
-      const inSummary = summary.includes(term);
-      const count = text.split(term).length - 1;
-      if (!inTitle && !inSummary && count === 0) {
-        all = false;
-        break;
-      }
-      score += (inTitle ? 10 : 0) + (inSummary ? 4 : 0) + Math.min(count, 10);
-    }
-    if (all) {
-      results.push({id: page.id, title: page.title, url: page.url, score, snippet: snippet(page.text, terms[0])});
-    }
-  }
-  results.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  const results = rankSearch(data.pages, q);
   return json({query: q, count: results.length, results: results.slice(0, limit)});
 }
 
@@ -168,6 +129,30 @@ async function route(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // The MCP server takes POST, so it is routed before the read-only API checks.
+    // It shares the rate limit below.
+    if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
+      if (env.API_RATE_LIMITER && request.method === 'POST') {
+        const key = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+        const {success} = await env.API_RATE_LIMITER.limit({key});
+        if (!success) {
+          return new Response(JSON.stringify({jsonrpc: '2.0', id: null, error: {code: -32000, message: 'Too many requests. The limit is 60 requests a minute per IP address.'}}), {
+            status: 429,
+            headers: {'Content-Type': 'application/json', 'Retry-After': '60', 'Access-Control-Allow-Origin': '*'},
+          });
+        }
+      }
+      try {
+        return await handleMcp(request, env);
+      } catch (err) {
+        console.error(err);
+        return new Response(JSON.stringify({jsonrpc: '2.0', id: null, error: {code: -32603, message: 'Internal error'}}), {
+          status: 500,
+          headers: {'Content-Type': 'application/json'},
+        });
+      }
+    }
 
     // The raw data files are an implementation detail; only /api/v1 is the contract.
     if (url.pathname.startsWith('/api-data')) {

@@ -23,7 +23,19 @@ The [API reference](./reference.md) lists every parameter and field, and the [qu
 
 ## How it stays in step with the site
 
-The API and the website come from the same Markdown files, in the same deploy. A build step reads the page metadata Docusaurus produces, turns each page into JSON, and ships it with the site. A small Cloudflare Worker serves that JSON under `/api/v1`; every other address on the site is a static file the Worker never touches.
+The API and the website come from the same Markdown files, in the same deploy.
+
+```mermaid
+flowchart LR
+    md["Markdown files in docs/"] --> build["npm run build"]
+    build --> html["Static pages"]
+    build --> data["Page data as JSON"]
+    data --> worker["Cloudflare Worker"]
+    worker --> api["/api/v1"]
+    worker --> mcp["/mcp"]
+```
+
+A build step reads the page metadata Docusaurus produces, turns each page into JSON, and ships it with the site. A small Cloudflare Worker serves that JSON under `/api/v1`; every other address on the site is a static file the Worker never touches.
 
 This means a page can't be live on the site and missing from the API, or the other way round. The `generated_at` field in list responses says when the data was built.
 
@@ -38,9 +50,10 @@ The API is free to use, within 2 limits:
 
 ## How the API is tested
 
-Every pull request lints the OpenAPI file with Redocly CLI, starts the Worker on the CI runner, and runs a [Bruno](https://www.usebruno.com/) collection of 11 requests against it. The same collection runs against production once a day. [Test the API with Bruno](./test-with-bruno.md) shows how to run it yourself.
+Every pull request lints the OpenAPI file with Redocly CLI, starts the Worker on the CI runner, and runs a [Bruno](https://www.usebruno.com/) collection of 14 requests against it, 3 of them for the [MCP server](../mcp/index.md). The same collection runs against production once a day. [Test the API with Bruno](./test-with-bruno.md) shows how to run it yourself.
 
 ## Related pages
 
 - [ADR-0009](../adr/0009-read-only-api.md): why the API is built this way.
 - [All writing and sites](../writing-and-sites.md): the same content, for human readers.
+- [MCP server](../mcp/index.md): the same data as tools for AI assistants.

@@ -1,0 +1,34 @@
+meta {
+  name: MCP - legacy initialize
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{mcpUrl}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {"name": "bruno", "version": "1.0.0"}
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.result.protocolVersion: eq 2025-06-18
+  res.body.result.serverInfo.name: eq docs-bachwidy-site
+}

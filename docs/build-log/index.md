@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 9 Dec 2026 | [Phase 4: read-only MCP server, and diagrams across the docs](./2026-12-09-phase-4-mcp.md) | 4 |
 | 9 Dec 2026 | [The full roadmap moves into the repository](./2026-12-09-roadmap-in-repo.md) | 3 |
 | 6 Dec 2026 | [Phase 3: read-only API with OpenAPI and Bruno tests](./2026-12-06-phase-3-api.md) | 3 |
 | 6 Dec 2026 | [Writing index, services, contact and page links close Phase 2](./2026-12-06-phase-2-close.md) | 2 |

@@ -5,7 +5,7 @@ sidebar_position: 5
 description: How to run the Bruno collection that tests the docs.bachwidy.site API, against production or against a local Worker.
 ---
 
-By following this guide, you run the same 11 requests and checks that test the API on every pull request, against the live API or a copy running on your machine. The collection lives in `api/bruno/` in the repository.
+By following this guide, you run the same 14 requests and checks that test the API and the [MCP server](../mcp/index.md) on every pull request, against the live API or a copy running on your machine. The collection lives in `api/bruno/` in the repository.
 
 ## Prerequisites
 
@@ -22,9 +22,9 @@ From the repository root, run:
 npm run test:api
 ```
 
-This runs every request in `api/bruno/` with the `production` environment, whose `baseUrl` is `https://docs.bachwidy.site/api/v1`.
+This runs every request in `api/bruno/` with the `production` environment, whose `baseUrl` is `https://docs.bachwidy.site/api/v1` and whose `mcpUrl` is `https://docs.bachwidy.site/mcp`. Requests 12 to 14 test the MCP server.
 
-You should see a summary that ends with `✓ PASS` and `11 (11 Passed)` requests. A failed check prints the request, the expected value and the value it got.
+You should see a summary that ends with `✓ PASS` and `14 (14 Passed)` requests. A failed check prints the request, the expected value and the value it got.
 
 ## 2. Run the collection against a local Worker
 

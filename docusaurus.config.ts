@@ -31,7 +31,11 @@ const config: Config = {
   // This also allows HTML comments, which Vale uses to switch rules off on purpose.
   markdown: {
     format: 'detect',
+    // Diagrams are written as Mermaid code blocks, so they live in the same
+    // Markdown, are reviewed in the same diff and need no image files.
+    mermaid: true,
   },
+  themes: ['@docusaurus/theme-mermaid'],
 
   url: 'https://docs.bachwidy.site',
   baseUrl: '/',
@@ -69,6 +73,9 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/docusaurus-social-card.jpg',
+    mermaid: {
+      theme: {light: 'neutral', dark: 'dark'},
+    },
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -98,6 +105,7 @@ const config: Config = {
           position: 'left',
         },
         {to: '/docs/api/', label: 'API', position: 'left'},
+        {to: '/docs/mcp/', label: 'MCP', position: 'left'},
         {to: '/docs/services', label: 'Services', position: 'left'},
         {to: '/docs/contact', label: 'Contact', position: 'left'},
         {
@@ -139,6 +147,7 @@ const config: Config = {
             {label: 'Docs tools in job listings', to: '/docs/research/technical-writer-tools-2026'},
             {label: 'Listings explorer', to: '/research/listings'},
             {label: 'API', to: '/docs/api/'},
+            {label: 'MCP server', to: '/docs/mcp/'},
           ],
         },
         {

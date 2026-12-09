@@ -62,7 +62,7 @@ The Phase 2 layout keeps all pages under `docs/` using Diátaxis and project-spe
 | About this build (`about-this-build/`, including IA and templates) | Live | Phase 0 (expanded Phase 2) |
 | Decision records and build log (`adr/`, `build-log/`) | Live | Phase 0 onward |
 | API (`api/` and `/api/v1`) | Live | Phase 3 |
-| MCP | Planned | Phase 4 |
+| MCP (`mcp/` and `/mcp`) | Live | Phase 4 |
 | Jira and Confluence, DITA sample, launch and daily loop | Planned | Phases 5 to 7 ([roadmap](./roadmap.md)) |
 
 ## Constraints
@@ -84,4 +84,4 @@ As of 6 Dec 2026, Phase 2 is closed and the Phase 3 API is live at [`/api/v1`](.
 
 - Success measures beyond the phase checks. Bach sets these.
 - Which backlog case studies in the [content inventory](./content-inventory.md) to write next. Each needs source material or a go-ahead from Bach.
-- Phase 4: the MCP server, built on the same data and Worker as the API ([ADR-0009](../adr/0009-read-only-api.md)).
+- Phase 5: Jira and Confluence. The Phase 4 MCP server went live on 9 Dec 2026 ([ADR-0010](../adr/0010-read-only-mcp-server.md)).

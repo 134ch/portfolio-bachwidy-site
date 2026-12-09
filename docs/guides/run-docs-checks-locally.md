@@ -6,6 +6,23 @@ description: How-to guide for running the Docusaurus build, TypeScript check, ma
 
 By following this guide, you run the same 4 checks locally that gate pull requests to `main` in GitHub Actions. Running them before you push catches broken links, Markdown errors, and style violations before review.
 
+The diagram shows what happens to a pull request. Every check runs in parallel, and the merge waits for all of them.
+
+```mermaid
+flowchart LR
+    pr["Pull request"] --> build["Build site<br/>Docusaurus, TypeScript,<br/>page links, API and MCP tests"]
+    pr --> md["Markdown lint<br/>markdownlint"]
+    pr --> vale["Prose style<br/>Vale"]
+    pr --> links["External links<br/>lychee"]
+    build --> gate{"All 4 pass?"}
+    md --> gate
+    vale --> gate
+    links --> gate
+    gate -- Yes --> merge["Squash merge to main,<br/>Cloudflare deploys"]
+    gate -- No --> fix["Fix and push again"]
+    fix --> pr
+```
+
 ## Prerequisites
 
 Install these tools in your local environment before running the checks:
