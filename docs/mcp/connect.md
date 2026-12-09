@@ -57,15 +57,15 @@ To try the newer protocol version, add `--protocol-era modern` to either command
 2. Open the address it prints, which starts with `http://127.0.0.1:6274`.
 3. Turn on the switch on the server card. The card shows **Connected** and the protocol version, and the **Messages** panel shows `server/discover` and `tools/list` calls.
 
-   ![MCP Inspector showing the docs.bachwidy.site server card as Connected over Streamable HTTP with MCP 2026-07-28, and the Messages panel listing server/discover and tools/list calls marked complete](/img/mcp/inspector-connected.png)
+   ![MCP Inspector showing the docs.bachwidy.site server card as Connected over Streamable HTTP with MCP 2026-07-28, and the Messages panel listing server/discover and tools/list calls marked complete](./img/inspector-connected.png)
 
 4. Select **Tools**, then **Search pages**. The form shows the tool's inputs and its **READ-ONLY** and **IDEMPOTENT** labels.
 
-   ![The Search pages tool form in MCP Inspector, with READ-ONLY and IDEMPOTENT labels, a required query field and a limit field set to 10](/img/mcp/inspector-search-pages-form.png)
+   ![The Search pages tool form in MCP Inspector, with READ-ONLY and IDEMPOTENT labels, a required query field and a limit field set to 10](./img/inspector-search-pages-form.png)
 
 5. Type `mcp server` in **query**, then select **Execute Tool**.
 
-   ![MCP Inspector after running Search pages with a two-word query about the server: the Results panel shows a count of 9 and ranked results, starting with the Roadmap page](/img/mcp/inspector-search-pages-result.png)
+   ![MCP Inspector after running Search pages with a two-word query about the server: the Results panel shows a count of 9 and ranked results, starting with the Roadmap page](./img/inspector-search-pages-result.png)
 
 Check: **Results** shows JSON with a `count` and a ranked `results` list, and the **Messages** panel shows a `tools/call` marked **COMPLETE**.
 
