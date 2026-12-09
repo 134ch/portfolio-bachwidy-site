@@ -18,3 +18,4 @@ A decision record (ADR) captures one decision: the context, the options, the cho
 | [ADR-0009](./0009-read-only-api.md) | Serve a read-only API from the same build as the site | Accepted | 6 Dec 2026 |
 | [ADR-0010](./0010-read-only-mcp-server.md) | Serve a read-only, stateless MCP server from the API's Worker | Accepted | 9 Dec 2026 |
 | [ADR-0011](./0011-dita-sample-with-dita-ot.md) | Build the DITA sample with DITA-OT in CI and commit the output | Accepted | 9 Dec 2026 |
+| [ADR-0012](./0012-confluence-pattern.md) | Keep Git as the source and mirror chosen pages to Confluence on demand | Accepted | 9 Dec 2026 |
