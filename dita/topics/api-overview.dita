@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="api-overview" xml:lang="en-US">
+  <title>The docs.bachwidy.site API</title>
+  <shortdesc>The API serves every page of docs.bachwidy.site as JSON, so a script or an AI agent can list, search and read the docs without scraping HTML.</shortdesc>
+  <conbody>
+    <p>The API is read-only and public. Its base address is <keyword keyref="base-url"/>.</p>
+    <p conkeyref="shared/no-auth"/>
+    <section id="what-it-serves">
+      <title>What the API serves</title>
+      <p>The data is built from the same Markdown files as the website, at the same deploy, so the API and the site never disagree. Each page has an id, a title, a summary, a section, a content type and its Markdown body.</p>
+    </section>
+    <section id="when-to-use">
+      <title>When to use it</title>
+      <ul>
+        <li>To read the docs from a script, for example to check a page's headings or links.</li>
+        <li>To give an AI agent the docs as text. The site also has an MCP server for agents that speak the Model Context Protocol.</li>
+        <li>To search the docs by word, with results ranked by where the word appears.</li>
+      </ul>
+    </section>
+  </conbody>
+</concept>

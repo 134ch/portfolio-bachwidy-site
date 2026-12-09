@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="make-first-requests" xml:lang="en-US">
+  <title>Make your first requests</title>
+  <shortdesc>Check that the API answers and list the pages in one section, using <cmdname>curl</cmdname>. It takes about 5 minutes.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul conkeyref="shared/prereqs"><li/></ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Request the API index.</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">curl -s https://docs.bachwidy.site/api/v1 | jq '.version, .endpoints[].path'</codeblock>
+        </stepxmp>
+        <stepresult>
+          <p>You see the version, <codeph>"1.0.0"</codeph>, followed by the 5 endpoint paths.</p>
+        </stepresult>
+        <steptroubleshooting>
+          <p>If you get an HTML page instead of JSON, check the address for a typo. Every API address starts with <codeph>/api/v1</codeph>.</p>
+        </steptroubleshooting>
+      </step>
+      <step>
+        <cmd>List the decision records, which live in the <codeph>adr</codeph> section.</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">curl -s "https://docs.bachwidy.site/api/v1/pages?section=adr" | jq '.count, .pages[].id'</codeblock>
+        </stepxmp>
+        <stepresult>
+          <p>You see a count followed by page ids such as <codeph>"adr.docusaurus"</codeph>. The count matches the number of ids.</p>
+        </stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>The API answers, and you can filter pages by section. To see every section you can filter by, request <codeph>/api/v1/sections</codeph>.</p>
+    </result>
+    <postreq>
+      <p>Next, search for a page and read its Markdown.</p>
+    </postreq>
+  </taskbody>
+</task>

@@ -9,6 +9,7 @@ This section holds the articles published on this site. Each one explains a deci
 ## On this site
 
 - [Why this portfolio is a documentation site](./why-this-portfolio-is-a-docs-site.md): the architecture and research decisions behind `docs.bachwidy.site`.
+- [DITA or Markdown for a small API guide](./dita-vs-markdown.md): the same API docs in both formats, compared on size, reuse, checks and output.
 
 ## Articles published elsewhere
 

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="endpoints" xml:lang="en-US">
+  <title>Endpoints</title>
+  <shortdesc>Every endpoint of version 1 of the API, with its parameters.</shortdesc>
+  <refbody>
+    <section id="base">
+      <title>Base address</title>
+      <p><keyword keyref="base-url"/></p>
+      <p conkeyref="shared/no-auth"/>
+    </section>
+    <simpletable id="endpoint-list" relcolwidth="2* 5*">
+      <sthead>
+        <stentry>Endpoint</stentry>
+        <stentry>Returns</stentry>
+      </sthead>
+      <strow>
+        <stentry><codeph>GET /</codeph></stentry>
+        <stentry>The API name, version, documentation and OpenAPI links, and the list of endpoints</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>GET /pages</codeph></stentry>
+        <stentry>A summary of every page, sorted by id</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>GET /pages/{id}</codeph></stentry>
+        <stentry>One page in full, with headings, links and Markdown</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>GET /sections</codeph></stentry>
+        <stentry>Each section with its label and page count</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>GET /search</codeph></stentry>
+        <stentry>The pages that contain every word in <parmname>q</parmname>, best match first</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>GET /openapi.yaml</codeph></stentry>
+        <stentry>The OpenAPI 3.1 description of the API</stentry>
+      </strow>
+    </simpletable>
+    <section id="pages-parameters">
+      <title>Parameters of GET /pages</title>
+      <parml>
+        <plentry>
+          <pt><parmname>section</parmname> (optional)</pt>
+          <pd>Return only pages in this section, such as <codeph>api</codeph>, <codeph>adr</codeph> or <codeph>guides</codeph>.</pd>
+        </plentry>
+        <plentry>
+          <pt><parmname>type</parmname> (optional)</pt>
+          <pd>Return only pages of this content type, such as <codeph>reference</codeph> or <codeph>how-to</codeph>.</pd>
+        </plentry>
+      </parml>
+    </section>
+    <section id="search-parameters">
+      <title>Parameters of GET /search</title>
+      <parml>
+        <plentry>
+          <pt><parmname>q</parmname> (required)</pt>
+          <pd>One or more words separated by spaces, at least 2 characters in total.</pd>
+        </plentry>
+        <plentry>
+          <pt><parmname>limit</parmname> (optional)</pt>
+          <pd>The most results to return, from 1 to 50. The default is 10.</pd>
+        </plentry>
+      </parml>
+      <p>A word in the title scores 10, a word in the summary scores 4, and each time the word appears in the text adds 1, up to 10 per word.</p>
+    </section>
+  </refbody>
+</reference>

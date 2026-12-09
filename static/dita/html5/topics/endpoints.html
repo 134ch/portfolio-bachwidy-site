@@ -1,0 +1,62 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Every endpoint of version 1 of the API, with its parameters."><meta name="prodname" content="docs.bachwidy.site"><meta name="version" content="1"><title>Endpoints</title><link rel="stylesheet" type="text/css" href="../commonltr.css"><link rel="stylesheet" type="text/css" href="../site.css"></head><body id="endpoints"><nav class="toc" role="navigation"><ul><li><a href="../topics/api-overview.html">The docs.bachwidy.site API</a><ul><li><a href="../topics/make-first-requests.html">Make your first requests</a></li><li><a href="../topics/find-and-read-a-page.html">Find a page and read its Markdown</a></li><li class="active"><a href="../topics/endpoints.html">Endpoints</a></li><li><a href="../topics/error-codes.html">Error codes</a></li><li><a href="../topics/rate-limit-and-caching.html">Rate limit and caching</a></li><li><a href="../topics/fix-a-rate-limited-client.html">Keep a client under the rate limit</a></li></ul></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Endpoints</h1>
+  
+  <div class="body refbody"><p class="shortdesc">Every endpoint of version 1 of the API, with its parameters.</p>
+    <section class="section" id="endpoints__base"><h2 class="title sectiontitle">Base address</h2>
+      
+      <p class="p"><span class="keyword">https://docs.bachwidy.site/api/v1</span></p>
+      <p class="p">No account, key or sign-in is needed. Every endpoint accepts <code class="ph codeph">GET</code> and <code class="ph codeph">HEAD</code> and returns JSON in UTF-8.</p>
+    </section>
+    <table class="simpletable" id="endpoints__endpoint-list"><colgroup><col style="width:28.57142857142857%"><col style="width:71.42857142857143%"></colgroup><thead><tr class="sthead">
+        <th class="stentry" scope="col" id="endpoints__endpoint-list__stentry__1">Endpoint</th>
+        <th class="stentry" scope="col" id="endpoints__endpoint-list__stentry__2">Returns</th>
+      </tr></thead><tbody><tr class="strow">
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__1"><code class="ph codeph">GET /</code></td>
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__2">The API name, version, documentation and OpenAPI links, and the list of endpoints</td>
+      </tr><tr class="strow">
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__1"><code class="ph codeph">GET /pages</code></td>
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__2">A summary of every page, sorted by id</td>
+      </tr><tr class="strow">
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__1"><code class="ph codeph">GET /pages/{id}</code></td>
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__2">One page in full, with headings, links and Markdown</td>
+      </tr><tr class="strow">
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__1"><code class="ph codeph">GET /sections</code></td>
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__2">Each section with its label and page count</td>
+      </tr><tr class="strow">
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__1"><code class="ph codeph">GET /search</code></td>
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__2">The pages that contain every word in <span class="keyword parmname">q</span>, best match first</td>
+      </tr><tr class="strow">
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__1"><code class="ph codeph">GET /openapi.yaml</code></td>
+        <td class="stentry" headers="endpoints__endpoint-list__stentry__2">The OpenAPI 3.1 description of the API</td>
+      </tr></tbody></table>
+    <section class="section" id="endpoints__pages-parameters"><h2 class="title sectiontitle">Parameters of GET /pages</h2>
+      
+      <dl class="dl parml">
+        
+          <dt class="dt pt dlterm"><span class="keyword parmname">section</span> (optional)</dt>
+          <dd class="dd pd">Return only pages in this section, such as <code class="ph codeph">api</code>, <code class="ph codeph">adr</code> or <code class="ph codeph">guides</code>.</dd>
+        
+        
+          <dt class="dt pt dlterm"><span class="keyword parmname">type</span> (optional)</dt>
+          <dd class="dd pd">Return only pages of this content type, such as <code class="ph codeph">reference</code> or <code class="ph codeph">how-to</code>.</dd>
+        
+      </dl>
+    </section>
+    <section class="section" id="endpoints__search-parameters"><h2 class="title sectiontitle">Parameters of GET /search</h2>
+      
+      <dl class="dl parml">
+        
+          <dt class="dt pt dlterm"><span class="keyword parmname">q</span> (required)</dt>
+          <dd class="dd pd">One or more words separated by spaces, at least 2 characters in total.</dd>
+        
+        
+          <dt class="dt pt dlterm"><span class="keyword parmname">limit</span> (optional)</dt>
+          <dd class="dd pd">The most results to return, from 1 to 50. The default is 10.</dd>
+        
+      </dl>
+      <p class="p">A word in the title scores 10, a word in the summary scores 4, and each time the word appears in the text adds 1, up to 10 per word.</p>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="familylinks"><div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="api-overview.html" title="The API serves every page of docs.bachwidy.site as JSON, so a script or an AI agent can list, search and read the docs without scraping HTML.">The docs.bachwidy.site API</a></div></div><div class="linklist relconcepts"><strong>Related concepts</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="api-overview.html" title="The API serves every page of docs.bachwidy.site as JSON, so a script or an AI agent can list, search and read the docs without scraping HTML.">The docs.bachwidy.site API</a></li></ul></div><div class="linklist reltasks"><strong>Related tasks</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="make-first-requests.html" title="Check that the API answers and list the pages in one section, using curl. It takes about 5 minutes.">Make your first requests</a></li><li class="linklist"><a class="link" href="find-and-read-a-page.html" title="Search the docs by word, then read the best match in full.">Find a page and read its Markdown</a></li></ul></div></nav></article></main></body></html>

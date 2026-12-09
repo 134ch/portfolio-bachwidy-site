@@ -42,6 +42,19 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
       - run: npm run test:api:local
 
+  dita:
+    name: DITA build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # DITA-OT 4.4.2 needs Java 17 or later (ADR-0011).
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      # Builds HTML5 and PDF from the source in dita/ in strict mode.
+      - run: ./scripts/build-dita.sh
+
   markdownlint:
     name: Markdown lint
     runs-on: ubuntu-latest

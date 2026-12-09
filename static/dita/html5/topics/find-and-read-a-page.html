@@ -1,0 +1,39 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Search the docs by word, then read the best match in full."><meta name="prodname" content="docs.bachwidy.site"><meta name="version" content="1"><title>Find a page and read its Markdown</title><link rel="stylesheet" type="text/css" href="../commonltr.css"><link rel="stylesheet" type="text/css" href="../site.css"></head><body id="find-and-read-a-page"><nav class="toc" role="navigation"><ul><li><a href="../topics/api-overview.html">The docs.bachwidy.site API</a><ul><li><a href="../topics/make-first-requests.html">Make your first requests</a></li><li class="active"><a href="../topics/find-and-read-a-page.html">Find a page and read its Markdown</a></li><li><a href="../topics/endpoints.html">Endpoints</a></li><li><a href="../topics/error-codes.html">Error codes</a></li><li><a href="../topics/rate-limit-and-caching.html">Rate limit and caching</a></li><li><a href="../topics/fix-a-rate-limited-client.html">Keep a client under the rate limit</a></li></ul></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Find a page and read its Markdown</h1>
+  
+  <div class="body taskbody"><p class="shortdesc">Search the docs by word, then read the best match in full.</p>
+    <section class="section prereq">
+      <ul class="ul">
+      <li class="li">A terminal with <span class="keyword cmdname">curl</span>. It ships with macOS, Linux and Windows 10 or later.</li>
+      <li class="li">Optional: <span class="keyword cmdname">jq</span>, to make the JSON readable.</li>
+    </ul>
+    </section>
+    <section><ol class="ol steps"><li class="li step stepexpand">
+        <span class="ph cmd">Search for pages about Vale, the prose linter this site uses.</span>
+        <div class="itemgroup stepxmp">
+          <pre class="pre codeblock language-bash"><code>curl -s "https://docs.bachwidy.site/api/v1/search?q=vale&amp;limit=3" | jq '.results[] | {id, title}'</code></pre>
+        </div>
+        <div class="itemgroup stepresult">
+          <p class="p">You see up to 3 results, best match first.</p>
+        </div>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Copy the <code class="ph codeph">id</code> of the first result.</span>
+        <div class="itemgroup info">
+          <div class="note tip note_tip"><span class="note__title">Tip:</span> <div class="note__body">A page id uses dots, not slashes, and drops number prefixes. For example, <span class="ph filepath">docs/adr/0001-docusaurus.md</span> has the id <code class="ph codeph">adr.docusaurus</code>.</div></div>
+        </div>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Read that page.</span>
+        <div class="itemgroup stepxmp">
+          <pre class="pre codeblock language-bash"><code>curl -s https://docs.bachwidy.site/api/v1/pages/guides.run-docs-checks-locally | jq -r '.page.markdown' | head -20</code></pre>
+        </div>
+        <div class="itemgroup stepresult">
+          <p class="p">You see the first 20 lines of the page's Markdown. The frontmatter is not included; the title and summary are separate fields.</p>
+        </div>
+      </li></ol></section>
+    <section class="section result">
+      <p class="p">You can read any page of the site from a script. If you get <code class="ph codeph">page_not_found</code>, the id has a typo.</p>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="familylinks"><div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="api-overview.html" title="The API serves every page of docs.bachwidy.site as JSON, so a script or an AI agent can list, search and read the docs without scraping HTML.">The docs.bachwidy.site API</a></div></div><div class="linklist relref"><strong>Related reference</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="endpoints.html" title="Every endpoint of version 1 of the API, with its parameters.">Endpoints</a></li><li class="linklist"><a class="link" href="error-codes.html" title="When a request fails, the API returns an HTTP error status and a JSON body with a stable code and a readable message.">Error codes</a></li></ul></div></nav></article></main></body></html>
