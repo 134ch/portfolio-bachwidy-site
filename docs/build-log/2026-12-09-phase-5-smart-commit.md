@@ -38,4 +38,4 @@ Smart commit commands run only when Jira can match the commit author to a Jira u
 ## Next
 
 - Merge this pull request with `DOCS-14 #done` in the squash commit message to test a transition to Done.
-- Run the md2conf test (DOCS-16), then write the ADR on the Confluence pattern (DOCS-17).
+- Run the md2conf test (DOCS-16), then write the ADR on the Confluence pattern (DOCS-17) and add it to the [decision records](../adr/index.md).
