@@ -90,7 +90,10 @@ function readMetadata() {
   return readdirSync(META_DIR)
     .filter((f) => f.startsWith('site-docs-') && f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(join(META_DIR, f), 'utf8')))
-    .filter((m) => !m.draft && !m.unlisted);
+    .filter((m) => !m.draft && !m.unlisted)
+    // Workers Builds restores .docusaurus from a cache shared by all branches, so it can
+    // hold metadata for pages that exist only on another branch. Keep pages whose source exists.
+    .filter((m) => existsSync(join(ROOT, m.source.replace('@site/', ''))));
 }
 
 function buildPages(metadata) {
