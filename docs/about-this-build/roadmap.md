@@ -136,7 +136,7 @@ A tool counts as a skill only when its evidence exists, and it is not claimed in
 | Postman or Bruno | A collection in the repository and a passing run against the live API | Bruno collection in `api/bruno/`; passed 11 of 11 requests against production on 6 Dec 2026; 14 requests, including 3 for MCP, pass against a local Worker on 9 Dec 2026 |
 | MCP Inspector | Every tool listed and called | MCP Inspector 2.18.0 listed and called all 4 tools on 9 Dec 2026, from the command line in both protocol eras and in the web interface ([screenshots](../mcp/connect.md#mcp-inspector)) |
 | Jira | Board and Epics screenshot, a smart-commit transition in the commit history | Kanban project with 8 Epics and 9 tasks created 9 Dec 2026. No board screenshot or smart commit yet (never used before this build) |
-| Confluence | A hand-authored space, exported or screenshot pages, the Phase 5 ADR | A space set up by Claude through the REST API on 9 Dec 2026. No hand-authored page, export or ADR yet (never used before this build) |
+| Confluence | A hand-authored space, exported or screenshot pages, the Phase 5 ADR | A space set up by Claude through the REST API on 9 Dec 2026, and the first page written by Bach in the editor the same day, from a space template ([screenshot](../build-log/2026-12-09-phase-4-mcp.md#first-confluence-page)). No export or ADR yet (never used before this build) |
 | md2conf | A test report: what converted, what broke | Not started |
 | DITA and DITA-OT | Topic set, map, and output built from a clean checkout | Not started |
 
