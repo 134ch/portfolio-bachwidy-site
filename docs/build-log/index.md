@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 9 Dec 2026 | [Phase 3: the API quickstart tested with a cold AI reader](./2026-12-09-phase-3-quickstart-agent-test.md) | 3 |
 | 9 Dec 2026 | [Phase 5: the md2conf test and the Confluence pattern](./2026-12-09-phase-5-md2conf.md) | 5 |
 | 9 Dec 2026 | [Phase 7 starts with search, feedback and a changelog](./2026-12-09-phase-7-launch.md) | 7 |
 | 9 Dec 2026 | [Phase 6: a DITA sample built with DITA-OT](./2026-12-09-phase-6-dita.md) | 6 |
