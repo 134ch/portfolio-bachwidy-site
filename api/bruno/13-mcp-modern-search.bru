@@ -1,0 +1,47 @@
+meta {
+  name: MCP - modern tools/call search_pages
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{mcpUrl}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  MCP-Protocol-Version: 2026-07-28
+  Mcp-Method: tools/call
+  Mcp-Name: search_pages
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "search_pages",
+      "arguments": {"query": "vale", "limit": 3},
+      "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.result.resultType: eq complete
+  res.body.result.isError: eq false
+}
+
+tests {
+  test("returns at most 3 results, best first", function() {
+    const out = res.getBody().result.structuredContent;
+    expect(out.results.length).to.be.at.most(3);
+    expect(out.results.length).to.be.at.least(1);
+    const scores = out.results.map(r => r.score);
+    expect(scores).to.deep.equal([...scores].sort((a, b) => b - a));
+  });
+}

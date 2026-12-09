@@ -25,7 +25,7 @@ Last updated: 6 Dec 2026. Items marked "to confirm" need details from Bach. Item
 | Contact | How to reach Bach | [Contact](../contact.md) | Reference | Phase 2 | Live (6 Dec 2026) |
 | All writing and sites | Every LinkedIn, on-site and industrial article, and every public site under bachwidy.site | [All writing and sites](../writing-and-sites.md) | Reference | Phase 2 | Live (6 Dec 2026) |
 | API docs | `/api/v1/` endpoints, quickstart, reference, errors, Bruno collection | [API overview](../api/index.md) | Explanation, tutorial, reference, how-to guide | Phase 3 | Live (6 Dec 2026) |
-| MCP server docs | `/mcp` tools and setup | Not built | Reference, how-to guide, explanation | Phase 4 | Planned |
+| MCP server docs | `/mcp` tools and setup | [MCP server overview](../mcp/index.md) | Explanation, how-to guide, reference | Phase 4 | Live (9 Dec 2026) |
 
 ## Related pages
 

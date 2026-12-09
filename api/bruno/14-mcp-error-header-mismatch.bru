@@ -1,0 +1,35 @@
+meta {
+  name: MCP - error header mismatch
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{mcpUrl}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  MCP-Protocol-Version: 2026-07-28
+  Mcp-Method: tools/list
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "list_sections",
+      "arguments": {},
+      "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}
+    }
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq -32020
+}

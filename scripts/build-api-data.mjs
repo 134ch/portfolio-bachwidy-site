@@ -22,6 +22,7 @@ const SECTIONS = {
   articles: {label: 'Articles', type: 'article'},
   research: {label: 'Research', type: 'reference'},
   api: {label: 'API', type: 'reference'},
+  mcp: {label: 'MCP server', type: 'reference'},
   'about-this-build': {label: 'About this build', type: 'explanation'},
   adr: {label: 'Decision records', type: 'decision-record'},
   'build-log': {label: 'Build log', type: 'build-log'},
@@ -37,6 +38,8 @@ const TYPE_OVERRIDES = {
   'api/index': 'explanation',
   'api/quickstart': 'tutorial',
   'api/test-with-bruno': 'how-to',
+  'mcp/index': 'explanation',
+  'mcp/connect': 'how-to',
 };
 
 /** Turns a Docusaurus doc id into an API id: "research/tools-ranking" → "research.tools-ranking". */

@@ -19,13 +19,30 @@ The `docs/` directory follows a top-to-bottom order tailored to visitors: first 
 | `docs/articles/` | Articles | 6 | Article, Reference | Articles hosted on this site |
 | `docs/research/` | Research | 7 | Reference, Explanation | Job-market dataset analysis, rankings, and methodology |
 | `docs/api/` | API | 8 | Overview, tutorial, reference, how-to guide | Read-only API: overview, quickstart, reference, errors, and testing |
+| `docs/mcp/` | MCP server | 8.5 | Explanation, how-to guide, reference | Read-only MCP server: overview, client setup, and tool reference |
 | `docs/services.md` | Services | 9 | Reference | What Bach offers, with prices and an as-of date |
 | `docs/contact.md` | Contact | 10 | Reference | Contact routes for each kind of request |
 | `docs/about-this-build/` | About this build | 11 | Explanation, Reference | Documentation plan, style guide, inventory, IA, and templates |
 | `docs/adr/` | Decision records | 12 | Decision record | Architecture and tooling choices with options and consequences |
 | `docs/build-log/` | Build log | 13 | Build log entry | Session-by-session record of changes and verification results |
 
-This ordering separates reader-facing pages (`about.md`, `writing-and-sites.md`, `case-studies/`, `guides/`, `articles/`, `research/`, `api/`, `services.md`, `contact.md`) from process documentation (`about-this-build/`, `adr/`, `build-log/`). A hiring manager or client reaches a list of all published work in the first three selections while the build history stays one scroll below.
+This ordering separates reader-facing pages (`about.md`, `writing-and-sites.md`, `case-studies/`, `guides/`, `articles/`, `research/`, `api/`, `mcp/`, `services.md`, `contact.md`) from process documentation (`about-this-build/`, `adr/`, `build-log/`). A hiring manager or client reaches a list of all published work in the first three selections while the build history stays one scroll below.
+
+```mermaid
+flowchart TB
+    start["Start here"] --> readers
+    start --> process
+    subgraph readers ["For readers: proof of work"]
+        direction TB
+        about["About"] --- writing["All writing and sites"] --- cases["Case studies"]
+        guides["Guides"] --- articles["Articles"] --- research["Research"]
+        api["API"] --- mcp["MCP server"] --- services["Services and Contact"]
+    end
+    subgraph process ["For reviewers: how it was built"]
+        direction TB
+        build["About this build"] --- adr["Decision records"] --- log["Build log"]
+    end
+```
 
 ## Automatic sidebar generation
 

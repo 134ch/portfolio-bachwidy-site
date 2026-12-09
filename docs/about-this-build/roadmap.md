@@ -4,7 +4,7 @@ sidebar_position: 2
 description: The full build plan for docs.bachwidy.site, Phases 0 to 7 with their done-when checks and status, the toolchain by tier, and the skills ledger.
 ---
 
-This site is built in 8 phases, from an empty repository to a site with an API, an MCP server, Jira and Confluence work, a DITA sample and a daily update habit. Phases 0 to 3 are done; Phase 4, the MCP server, is next.
+This site is built in 8 phases, from an empty repository to a site with an API, an MCP server, Jira and Confluence work, a DITA sample and a daily update habit. Phases 0 to 3 are done, and Phase 4, the MCP server, is built and waiting for its last checks.
 
 Status as of 9 Dec 2026. The plan was first written on 27 Nov 2026 and moved into this repository so anyone, person or agent, can see the whole plan without outside documents.
 
@@ -12,14 +12,32 @@ Status as of 9 Dec 2026. The plan was first written on 27 Nov 2026 and moved int
 
 A phase is done only when its **Done when** check is true. Each phase ends with a build log entry and a check of the [documentation plan](./docs-plan.md).
 
+```mermaid
+flowchart TB
+    subgraph first ["Phases 0 to 3"]
+        direction LR
+        p0["0 Foundations"]:::done --> p1["1 Quality gate"]:::done --> p2["2 Content MVP"]:::done --> p3["3 API"]:::done
+    end
+    subgraph second ["Phases 4 to 7"]
+        direction LR
+        p4["4 MCP"]:::now --> p5["5 Jira and Confluence"]:::todo --> p6["6 DITA"]:::todo --> p7["7 Launch and rhythm"]:::todo
+    end
+    first --> second
+    classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef now fill:#dbeafe,stroke:#0969da,color:#0c2d6b
+    classDef todo fill:#f3f4f6,stroke:#9ca3af,color:#374151
+```
+
+Green phases are done, blue is in progress, grey has not started.
+
 | Phase | Goal | Done when | Status on 9 Dec 2026 |
 | --- | --- | --- | --- |
 | 0 Foundations | Repository, docs plan, style guide, first deploy | The empty Docusaurus site is live from `main`; ADR-0001 and the first build log entry are merged | Done 27 Nov 2026. The first deploy took 4 builds ([build log](../build-log/2026-11-27-phase-0-foundations.md)) |
 | 1 Quality gate | Checks that fail a bad pull request | A pull request with a broken link or a banned phrase fails CI and passes after the fix; both runs are recorded | Done 30 Nov 2026 with branch protection ([build log](../build-log/2026-11-30-phase-1-branch-protection.md)). The first CI run caught a real dead link. A recorded banned-phrase failure is still missing |
 | 2 Content MVP | First real content in a Diátaxis structure | 3 pages are live and pass CI; each template is documented with an example | Done 6 Dec 2026 ([build log](../build-log/2026-12-06-phase-2-close.md)) |
 | 3 API | Read-only `/api/v1/` with reference docs | The spec lints clean; the collection passes against the live API; a cold reader can finish the quickstart without help | 2 of 3 checks true on 6 Dec 2026 ([build log](../build-log/2026-12-06-phase-3-api.md)). The cold-reader test of the [quickstart](../api/quickstart.md) is open |
-| 4 MCP | Read-only `/mcp` server with docs | MCP Inspector lists and calls every tool; each doc step was followed and checked | Next |
-| 5 Jira and Confluence | Real use of both, with an honest decision on syncing | The ADR on the Confluence pattern is merged; evidence (screenshots, exported pages) is saved; no skill is claimed beyond what was done | Not started. The Atlassian site was unreachable when last checked |
+| 4 MCP | Read-only `/mcp` server with docs | MCP Inspector lists and calls every tool; each doc step was followed and checked | Built 9 Dec 2026 ([build log](../build-log/2026-12-09-phase-4-mcp.md)). MCP Inspector listed and called all 4 tools against a local Worker. Open: the same run against production, and a person following the Claude and Cursor steps |
+| 5 Jira and Confluence | Real use of both, with an honest decision on syncing | The ADR on the Confluence pattern is merged; evidence (screenshots, exported pages) is saved; no skill is claimed beyond what was done | Not started. The Atlassian site loads again on 9 Dec 2026 and is empty |
 | 6 Structured authoring | Learn DITA by building a small set | DITA-OT builds the output from a clean checkout; the comparison article is published | Not started |
 | 7 Launch and rhythm | Public launch and the daily habit | 14 consecutive daily log entries exist | Not started |
 
@@ -115,8 +133,8 @@ A tool counts as a skill only when its evidence exists, and it is not claimed in
 | lychee, markdownlint | The CI workflow and a recorded failure that was fixed | Both run on every pull request. lychee's first run caught a dead link, fixed and recorded |
 | cspell | The same as above | Not set up |
 | OpenAPI and Swagger tools | Spec in the repository, a clean lint run, a reference page | `api/openapi.yaml` lints clean with Redocly CLI on every pull request; the [reference](../api/reference.md) is hand-written |
-| Postman or Bruno | A collection in the repository and a passing run against the live API | Bruno collection in `api/bruno/`; passed 11 of 11 requests against production on 6 Dec 2026 |
-| MCP Inspector | Every tool listed and called | Not started |
+| Postman or Bruno | A collection in the repository and a passing run against the live API | Bruno collection in `api/bruno/`; passed 11 of 11 requests against production on 6 Dec 2026; 14 requests, including 3 for MCP, pass against a local Worker on 9 Dec 2026 |
+| MCP Inspector | Every tool listed and called | MCP Inspector 2.18.0 listed and called all 4 tools on 9 Dec 2026, from the command line in both protocol eras and in the web interface ([screenshots](../mcp/connect.md#mcp-inspector)) |
 | Jira | Board and Epics screenshot, a smart-commit transition in the commit history | Not started (never used before this build) |
 | Confluence | A hand-authored space, exported or screenshot pages, the Phase 5 ADR | Not started (never used before this build) |
 | md2conf | A test report: what converted, what broke | Not started |

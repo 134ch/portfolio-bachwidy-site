@@ -19,7 +19,8 @@ The site is also a sample of its own subject. Every step of the build is written
 | Browse long-form essays and writing samples | [Articles](./articles/index.md) |
 | Hire Bach or check prices | [Services](./services.md) |
 | Get in touch | [Contact](./contact.md) |
-| Read this site from a script or AI tool | [API quickstart](./api/quickstart.md) |
+| Read this site from a script | [API quickstart](./api/quickstart.md) |
+| Let an AI assistant search and read this site | [Connect an AI assistant to the MCP server](./mcp/connect.md) |
 | Explore job-market data on 1,003 listings | [Research: Docs tools in job listings](./research/technical-writer-tools-2026.md) |
 | Understand the goals, audience and structure of this site | [Documentation plan](./about-this-build/docs-plan.md) |
 | See how folders and content types are organized | [Information architecture](./about-this-build/information-architecture.md) |
@@ -32,4 +33,4 @@ The site is also a sample of its own subject. Every step of the build is written
 ## Current status
 
 > [!NOTE]
-> Phase 2 (Content MVP) closed on 6 Dec 2026. The about page, services, contact, one list of all writing and sites, the first case study, the first how-to guide, the first article, the job-market research, the information architecture and the page templates are live, and every page links to related pages. Phase 3 added a read-only [API](./api/index.md) at `/api/v1` on the same day. The MCP server (Phase 4) comes next. The full phase plan is on the [roadmap](./about-this-build/roadmap.md); what happened in each session is in the [build log](./build-log/index.md).
+> Phase 2 (Content MVP) closed on 6 Dec 2026. The about page, services, contact, one list of all writing and sites, the first case study, the first how-to guide, the first article, the job-market research, the information architecture and the page templates are live, and every page links to related pages. Phase 3 added a read-only [API](./api/index.md) at `/api/v1` on the same day. Phase 4 added a read-only [MCP server](./mcp/index.md) at `/mcp` on 9 Dec 2026. Jira and Confluence (Phase 5) come next. The full phase plan is on the [roadmap](./about-this-build/roadmap.md); what happened in each session is in the [build log](./build-log/index.md).
