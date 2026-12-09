@@ -23,8 +23,13 @@ Start Phase 7 of the [roadmap](../about-this-build/roadmap.md), launch and rhyth
 | Feedback link | Opens the issue form with the page filled in |
 | Build, type check, page links | Pass |
 
+## Cloudflare Web Analytics
+
+Web Analytics was already on. The `bachwidy.site` zone has Web Analytics with automatic setup, and Cloudflare adds its beacon to every proxied hostname in the zone, including `docs.bachwidy.site`. A check in the dashboard on 9 Dec 2026 showed page views from both hosts in the last 24 hours, with paths such as `/docs/about-this-build/roadmap/`. No code change or new setting was needed.
+
+The beacon sets no cookies. Readers can see which data it collects in [Cloudflare's Web Analytics documentation](https://developers.cloudflare.com/web-analytics/).
+
 ## Still open in Phase 7
 
-- **Cloudflare Web Analytics.** Turning it on is a setting in Bach's Cloudflare account.
 - **Public launch.** A launch post in Bach's own words, on LinkedIn.
 - **Daily rhythm.** 14 daily build log entries in a row. The count starts with the first day Bach logs one himself.
