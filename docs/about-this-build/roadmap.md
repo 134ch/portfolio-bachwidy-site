@@ -4,7 +4,7 @@ sidebar_position: 2
 description: The full build plan for docs.bachwidy.site, Phases 0 to 7 with their done-when checks and status, the toolchain by tier, and the skills ledger.
 ---
 
-This site is built in 8 phases, from an empty repository to a site with an API, an MCP server, Jira and Confluence work, a DITA sample and a daily update habit. Phases 0 to 3 and Phase 6 are done. Phase 4, the MCP server, is live and waiting for its last checks, and Phase 5 is in progress.
+This site is built in 8 phases, from an empty repository to a site with an API, an MCP server, Jira and Confluence work, a DITA sample and a daily update habit. Phases 0 to 3, Phase 5 and Phase 6 are done. Phase 4, the MCP server, is live and waiting for its last checks, and Phase 7 is in progress.
 
 Status as of 9 Dec 2026. The plan was first written on 27 Nov 2026 and moved into this repository so anyone, person or agent, can see the whole plan without outside documents.
 
@@ -20,7 +20,7 @@ flowchart TB
     end
     subgraph second ["Phases 4 to 7"]
         direction LR
-        p4["4 MCP"]:::now --> p5["5 Jira and Confluence"]:::now --> p6["6 DITA"]:::done --> p7["7 Launch and rhythm"]:::now
+        p4["4 MCP"]:::now --> p5["5 Jira and Confluence"]:::done --> p6["6 DITA"]:::done --> p7["7 Launch and rhythm"]:::now
     end
     first --> second
     classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
@@ -37,7 +37,7 @@ Green phases are done, blue is in progress, grey has not started.
 | 2 Content MVP | First real content in a Diátaxis structure | 3 pages are live and pass CI; each template is documented with an example | Done 6 Dec 2026 ([build log](../build-log/2026-12-06-phase-2-close.md)) |
 | 3 API | Read-only `/api/v1/` with reference docs | The spec lints clean; the collection passes against the live API; a cold reader can finish the quickstart without help | 2 of 3 checks true on 6 Dec 2026 ([build log](../build-log/2026-12-06-phase-3-api.md)). The cold-reader test of the [quickstart](../api/quickstart.md) is open |
 | 4 MCP | Read-only `/mcp` server with docs | MCP Inspector lists and calls every tool; each doc step was followed and checked | Built 9 Dec 2026 ([build log](../build-log/2026-12-09-phase-4-mcp.md)). Merged and live the same day. MCP Inspector listed and called all 4 tools against a local Worker; production answered every tool from a browser. Open: MCP Inspector against production, and a person following the Claude and Cursor steps |
-| 5 Jira and Confluence | Real use of both, with an honest decision on syncing | The ADR on the Confluence pattern is merged; evidence (screenshots, exported pages) is saved; no skill is claimed beyond what was done | Started 9 Dec 2026: Jira Free added to the Atlassian site, with a Kanban project whose 8 Epics are these phases. A Confluence space for the build's working notes was set up the same day, with a Jira issues list, a page tree and one template. Bach connected the repository to Jira with the GitHub for Atlassian app the same day, and his first smart commit moved DOCS-14 ([build log](../build-log/2026-12-09-phase-5-smart-commit.md)) |
+| 5 Jira and Confluence | Real use of both, with an honest decision on syncing | The ADR on the Confluence pattern is merged; evidence (screenshots, exported pages) is saved; no skill is claimed beyond what was done | Started 9 Dec 2026: Jira Free added to the Atlassian site, with a Kanban project whose 8 Epics are these phases. A Confluence space for the build's working notes was set up the same day, with a Jira issues list, a page tree and one template. Bach connected the repository to Jira with the GitHub for Atlassian app the same day, and his first smart commit moved DOCS-14 ([build log](../build-log/2026-12-09-phase-5-smart-commit.md)). Done 9 Dec 2026: md2conf mirrored 3 pages to Confluence ([test report](./md2conf-test.md)) and [ADR-0012](../adr/0012-confluence-pattern.md) sets the pattern: Git is the source, chosen pages are mirrored on demand, working notes are written in Confluence ([build log](../build-log/2026-12-09-phase-5-md2conf.md)) |
 | 6 Structured authoring | Learn DITA by building a small set | DITA-OT builds the output from a clean checkout; the comparison article is published | Done 9 Dec 2026: 7 topics and one map build to HTML5 and PDF in CI on every pull request ([DITA sample](./dita-sample.md), [ADR-0011](../adr/0011-dita-sample-with-dita-ot.md)); the [comparison article](../articles/dita-vs-markdown.md) is published as a Claude draft for Bach to rewrite |
 | 7 Launch and rhythm | Public launch and the daily habit | 14 consecutive daily log entries exist | Started 9 Dec 2026: local search, a feedback link on every page and a [changelog](../changelog.md) are live ([build log](../build-log/2026-12-09-phase-7-launch.md)). Cloudflare Web Analytics was already counting the site through the zone's automatic setup. Open: the public launch post and 14 daily log entries in a row |
 
@@ -136,8 +136,8 @@ A tool counts as a skill only when its evidence exists, and it is not claimed in
 | Postman or Bruno | A collection in the repository and a passing run against the live API | Bruno collection in `api/bruno/`; passed 11 of 11 requests against production on 6 Dec 2026; 14 requests, including 3 for MCP, pass against a local Worker on 9 Dec 2026 |
 | MCP Inspector | Every tool listed and called | MCP Inspector 2.18.0 listed and called all 4 tools on 9 Dec 2026, from the command line in both protocol eras and in the web interface ([screenshots](../mcp/connect.md#mcp-inspector)) |
 | Jira | Board and Epics screenshot, a smart-commit transition in the commit history | Kanban project with 8 Epics and 9 tasks created 9 Dec 2026. Repository connected with GitHub for Atlassian on 9 Dec 2026. Bach's first smart commit the same day added a comment to DOCS-14 and moved it to In Progress ([build log](../build-log/2026-12-09-phase-5-smart-commit.md)). No board screenshot yet (never used before this build) |
-| Confluence | A hand-authored space, exported or screenshot pages, the Phase 5 ADR | A space set up by Claude through the REST API on 9 Dec 2026, and the first page written by Bach in the editor the same day, from a space template ([screenshot](../build-log/2026-12-09-phase-4-mcp.md#first-confluence-page)). No export or ADR yet (never used before this build) |
-| md2conf | A test report: what converted, what broke | Not started |
+| Confluence | A hand-authored space, exported or screenshot pages, the Phase 5 ADR | A space set up by Claude through the REST API on 9 Dec 2026, and the first page written by Bach in the editor the same day, from a space template ([screenshot](../build-log/2026-12-09-phase-4-mcp.md#first-confluence-page)). The Phase 5 ADR, [ADR-0012](../adr/0012-confluence-pattern.md), merged 9 Dec 2026, and 3 mirrored pages are screenshot in the [md2conf test report](./md2conf-test.md). No export yet (never used before this build) |
+| md2conf | A test report: what converted, what broke | [Test report](./md2conf-test.md), 9 Dec 2026: 3 pages mirrored by Claude with md2conf 0.6.6, one link problem found and fixed with a script, repeat runs and manual edits tested |
 | DITA and DITA-OT | Topic set, map, and output built from a clean checkout | 7 topics, a map with keys, content references and a relationship table; HTML5 and PDF built by the DITA build CI job from a clean checkout (9 Dec 2026). Written by Claude; Bach has not authored a DITA topic yet |
 
 ## Open decisions
@@ -146,7 +146,7 @@ A tool counts as a skill only when its evidence exists, and it is not claimed in
 | --- | --- | --- |
 | Hosting | Phase 0 | Decided 27 Nov 2026: Workers static assets ([ADR-0002](../adr/0002-hosting.md)) |
 | Vale base style | Phase 1 | Decided: Microsoft ([ADR-0004](../adr/0004-vale-microsoft-base.md)) |
-| Confluence pattern: mirror from GitHub, Confluence as source, or a separate learning space | Phase 5, after the md2conf test | Open |
+| Confluence pattern: mirror from GitHub, Confluence as source, or a separate learning space | Phase 5, after the md2conf test | Decided 9 Dec 2026: Git is the source, chosen pages are mirrored on demand ([ADR-0012](../adr/0012-confluence-pattern.md)) |
 | When to start the 30-day Oxygen trial | When Phase 6 begins | Closed 9 Dec 2026: not needed for the sample ([ADR-0011](../adr/0011-dita-sample-with-dita-ot.md)) |
 
 ## Sources

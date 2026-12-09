@@ -8,6 +8,7 @@ This page lists the changes a reader of the site would notice: new pages, new fe
 
 ## 9 Dec 2026
 
+- **md2conf test and Confluence pattern.** A [test report](./about-this-build/md2conf-test.md) shows how 3 pages of this site look when md2conf mirrors them to Confluence, and [ADR-0012](./adr/0012-confluence-pattern.md) records how the site and Confluence relate. (pull request PRNUM)
 - **Search, feedback and this changelog.** Every docs page can now be searched from the navigation bar, and every page ends with a link to send feedback as a GitHub issue. This changelog starts. ([pull request 21](https://github.com/134ch/portfolio-bachwidy-site/pull/21))
 - **DITA sample.** The API guide is now also available as DITA output: an [HTML5 site and a PDF](./about-this-build/dita-sample.md), built from 7 DITA topics. A new article compares [DITA with Markdown](./articles/dita-vs-markdown.md). ([pull request 20](https://github.com/134ch/portfolio-bachwidy-site/pull/20))
 - **MCP server.** AI clients can read the docs through a read-only [MCP server](./mcp/index.md) at `/mcp`, with a setup guide and a tool reference. Diagrams were added across the docs. ([pull request 16](https://github.com/134ch/portfolio-bachwidy-site/pull/16))
