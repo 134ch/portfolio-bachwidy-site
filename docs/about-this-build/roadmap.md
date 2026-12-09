@@ -33,7 +33,7 @@ Green phases are done, blue is in progress, grey has not started.
 | Phase | Goal | Done when | Status on 9 Dec 2026 |
 | --- | --- | --- | --- |
 | 0 Foundations | Repository, docs plan, style guide, first deploy | The empty Docusaurus site is live from `main`; ADR-0001 and the first build log entry are merged | Done 27 Nov 2026. The first deploy took 4 builds ([build log](../build-log/2026-11-27-phase-0-foundations.md)) |
-| 1 Quality gate | Checks that fail a bad pull request | A pull request with a broken link or a banned phrase fails CI and passes after the fix; both runs are recorded | Done 30 Nov 2026 with branch protection ([build log](../build-log/2026-11-30-phase-1-branch-protection.md)). The first CI run caught a real dead link. A recorded banned-phrase failure is still missing |
+| 1 Quality gate | Checks that fail a bad pull request | A pull request with a broken link or a banned phrase fails CI and passes after the fix; both runs are recorded | Done 30 Nov 2026 with branch protection ([build log](../build-log/2026-11-30-phase-1-branch-protection.md)). The first CI run caught a real dead link, and a banned phrase failed CI on 9 Dec 2026 ([build log](../build-log/2026-12-09-phase-1-banned-phrase.md)) |
 | 2 Content MVP | First real content in a Diátaxis structure | 3 pages are live and pass CI; each template is documented with an example | Done 6 Dec 2026 ([build log](../build-log/2026-12-06-phase-2-close.md)) |
 | 3 API | Read-only `/api/v1/` with reference docs | The spec lints clean; the collection passes against the live API; a cold reader can finish the quickstart without help | 2 of 3 checks true on 6 Dec 2026 ([build log](../build-log/2026-12-06-phase-3-api.md)). The cold-reader test of the [quickstart](../api/quickstart.md) is open |
 | 4 MCP | Read-only `/mcp` server with docs | MCP Inspector lists and calls every tool; each doc step was followed and checked | Built 9 Dec 2026 ([build log](../build-log/2026-12-09-phase-4-mcp.md)). Merged and live the same day. MCP Inspector listed and called all 4 tools against a local Worker; production answered every tool from a browser. Open: MCP Inspector against production, and a person following the Claude and Cursor steps |
@@ -129,7 +129,7 @@ A tool counts as a skill only when its evidence exists, and it is not claimed in
 | Tool | Evidence that counts | Evidence on 9 Dec 2026 |
 | --- | --- | --- |
 | Docusaurus | The live site built from the repository | Live since 27 Nov 2026 |
-| Vale | Config and rules in the repository, a failing and a passing CI run | Config and house rules in the repository ([ADR-0004](../adr/0004-vale-microsoft-base.md)); runs on every pull request. A recorded banned-phrase failure is missing |
+| Vale | Config and rules in the repository, a failing and a passing CI run | Config and house rules in the repository ([ADR-0004](../adr/0004-vale-microsoft-base.md)); runs on every pull request. A recorded banned-phrase failure and its fix: [build log](../build-log/2026-12-09-phase-1-banned-phrase.md) (9 Dec 2026) |
 | lychee, markdownlint | The CI workflow and a recorded failure that was fixed | Both run on every pull request. lychee's first run caught a dead link, fixed and recorded |
 | cspell | The same as above | Not set up |
 | OpenAPI and Swagger tools | Spec in the repository, a clean lint run, a reference page | `api/openapi.yaml` lints clean with Redocly CLI on every pull request; the [reference](../api/reference.md) is hand-written |

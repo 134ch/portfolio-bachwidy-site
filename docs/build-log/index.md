@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 9 Dec 2026 | [Phase 1: a banned phrase fails the prose check](./2026-12-09-phase-1-banned-phrase.md) | 1 |
 | 9 Dec 2026 | [Phase 5: GitHub connected to Jira and the first smart commit](./2026-12-09-phase-5-smart-commit.md) | 5 |
 | 9 Dec 2026 | [Phase 4: read-only MCP server, and diagrams across the docs](./2026-12-09-phase-4-mcp.md) | 4 |
 | 9 Dec 2026 | [The full roadmap moves into the repository](./2026-12-09-roadmap-in-repo.md) | 3 |
