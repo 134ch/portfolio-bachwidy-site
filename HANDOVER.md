@@ -9,6 +9,7 @@ The state of the docs.bachwidy.site build at the end of the last work session. T
 | Pull request | What it did | Phase |
 | --- | --- | --- |
 | This one | Fixed the API quickstart after a fifth cold-reader run (an agent in Google Antigravity): `curl -sS`, a step 1 check that shows what `jq` hides, 2 more example outputs, and a note and errors section on `403` from Cloudflare for Python `urllib` | 3 |
+| Next one | The quickstart works without `jq`: a Python command for every step, and what skipping `jq` shows. Prompted by Bach's own run, where `apt-get install jq` failed until `apt-get update` | 3 |
 
 ### New items waiting on Bach
 

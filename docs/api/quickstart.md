@@ -12,11 +12,14 @@ In about 5 minutes, you list the pages of this site, find a page by searching, a
 You need:
 
 - A Unix shell with `curl`: the terminal on macOS or Linux, or WSL on Windows. The commands use single quotes and `head`, so they don't run as written in Command Prompt or PowerShell.
-- `jq`, to pull fields out of the JSON. Every command that reads data pipes its output to `jq`, so each one fails if `jq` is missing. Install it from the [jq download page](https://jqlang.org/download/). To skip `jq` in steps 1 and 2, delete the `| jq ...` part of the command to see the full JSON response. Step 3 needs `jq` to extract the page's Markdown.
+- A way to read the JSON the API returns. Pick one:
+  - **jq**, which the main commands use. Install it from the [jq download page](https://jqlang.org/download/). On Ubuntu or WSL, run `sudo apt-get update` and then `sudo apt-get install -y jq`; without the update, the install can fail with `404 Not Found`.
+  - **Python 3**, if you don't want to install `jq`. Each step has a "Without jq" command that does the same with Python. Ubuntu, WSL and most Linux systems include it; check with `python3 --version`.
+  - **Nothing**. Delete the `| jq ...` part of a command, and `curl` prints the whole JSON response, indented. That works for steps 1 and 2, where the fields you need are easy to spot. In step 3, the page's Markdown prints as one long line with `\n` where each line break should be, so use `jq` or Python there.
 
 Every request goes to `https://docs.bachwidy.site`, and every API path starts with `/api/v1`.
 
-Every `curl` command uses `-sS`: `-s` hides the progress bar so `jq` gets clean input, and `-S` still prints an error if the request fails, for example when the address has a typo or you are offline.
+Every `curl` command uses `-sS`: `-s` hides the progress bar so `jq` or Python gets clean input, and `-S` still prints an error if the request fails, for example when the address has a typo or you are offline.
 
 The example outputs show the site on 11 Dec 2026. The version, the page counts and the search results can differ when you run the commands, because the site keeps changing.
 
@@ -28,7 +31,13 @@ Request the API index:
 curl -sS https://docs.bachwidy.site/api/v1 | jq '.version, .endpoints[].path'
 ```
 
-You should see the version and the 5 endpoint paths:
+Without jq:
+
+```bash
+curl -sS https://docs.bachwidy.site/api/v1 | python3 -c 'import json, sys; d = json.load(sys.stdin); print(d["version"]); print("\n".join(e["path"] for e in d["endpoints"]))'
+```
+
+You should see the version and the 5 endpoint paths. The Python command prints the same lines without quotation marks:
 
 ```text
 "1.0.0"
@@ -39,7 +48,7 @@ You should see the version and the 5 endpoint paths:
 "/api/v1/openapi.yaml"
 ```
 
-Check: if the command prints nothing, `null`, or a line that starts with `jq: error`, the response was not the API index, and `jq` hides what it was. Run the command again without `| jq ...` to see the raw response:
+Check: if the command prints nothing, `null`, a line that starts with `jq: error`, or a Python `Traceback`, the response was not the API index, and the filter hides what it was. Run the command again without the `| jq ...` or `| python3 ...` part to see the raw response:
 
 - A `curl:` error line, such as `Could not resolve host`, means the request never left your machine or never found the server. Check the address and your connection.
 - A JSON error with the code `not_found` means the request reached the API, but nothing is served at that path. Look for a typo after `/api/v1`, or a missing `/v1`: `/api/pages` returns this error.
@@ -52,6 +61,12 @@ List the decision records, which live in the `adr` section:
 
 ```bash
 curl -sS "https://docs.bachwidy.site/api/v1/pages?section=adr" | jq '.count, .pages[].id'
+```
+
+Without jq:
+
+```bash
+curl -sS "https://docs.bachwidy.site/api/v1/pages?section=adr" | python3 -c 'import json, sys; d = json.load(sys.stdin); print(d["count"]); print("\n".join(p["id"] for p in d["pages"]))'
 ```
 
 You should see the number of pages in the section, then one id per line, in alphabetical order:
@@ -72,6 +87,12 @@ Check: the count matches the number of ids printed. To see every section you can
 curl -sS https://docs.bachwidy.site/api/v1/sections | jq -c '.sections[] | {id, page_count}'
 ```
 
+Without jq, this prints each section's id and count on one line:
+
+```bash
+curl -sS https://docs.bachwidy.site/api/v1/sections | python3 -c 'import json, sys; [print(s["id"], s["page_count"]) for s in json.load(sys.stdin)["sections"]]'
+```
+
 You should see one line per section, with the `adr` count matching the count above:
 
 ```text
@@ -90,6 +111,12 @@ Search for pages about Vale, the prose linter this site uses:
 curl -sS "https://docs.bachwidy.site/api/v1/search?q=vale&limit=3" | jq '.results[] | {id, title}'
 ```
 
+Without jq, this prints one result per line, as the id, a dash and the title:
+
+```bash
+curl -sS "https://docs.bachwidy.site/api/v1/search?q=vale&limit=3" | python3 -c 'import json, sys; [print(r["id"], "-", r["title"]) for r in json.load(sys.stdin)["results"]]'
+```
+
 You should see up to 3 results, best match first. A match in a page title ranks highest, so the first result is the decision record about Vale:
 
 ```text
@@ -106,12 +133,24 @@ Read that page by its id. The page's Markdown sits in the `page.markdown` field:
 curl -sS https://docs.bachwidy.site/api/v1/pages/adr.vale-microsoft-base | jq -r '.page.markdown' | head -n 20
 ```
 
+Without jq:
+
+```bash
+curl -sS https://docs.bachwidy.site/api/v1/pages/adr.vale-microsoft-base | python3 -c 'import json, sys; print(json.load(sys.stdin)["page"]["markdown"])' | head -n 20
+```
+
 You should see the first 20 lines of the page's Markdown, starting with one line that gives its status, its date and who made the decision. If your first search result has a different id, use that id in this command and the next one.
 
 The Markdown excludes the frontmatter. The rest of the page lives in other fields of `page`, such as `page.title`, `page.summary`, `page.headings` and `page.url`. To list them all:
 
 ```bash
 curl -sS https://docs.bachwidy.site/api/v1/pages/adr.vale-microsoft-base | jq -c '.page | keys'
+```
+
+Without jq, this prints the same names in Python's list format, with single quotation marks:
+
+```bash
+curl -sS https://docs.bachwidy.site/api/v1/pages/adr.vale-microsoft-base | python3 -c 'import json, sys; print(sorted(json.load(sys.stdin)["page"]))'
 ```
 
 You should see the 11 field names, in alphabetical order:
