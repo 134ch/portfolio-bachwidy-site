@@ -38,7 +38,7 @@ The example outputs now show the site on 11 Dec 2026. The `adr` section still ha
 
 ## Problems
 
-- The temporary probe ran from a branch with a one-off workflow. The workflow run was deleted afterward, but the cloud workspace could not delete the branch `tmp-probe-quickstart-claims`; it only triggers on itself, so it is safe to delete by hand.
+- The temporary probe ran from a branch with a one-off workflow. The workflow run was deleted afterward, but the cloud workspace's GitHub access could not delete the branch `tmp-probe-quickstart-claims`. It was deleted from the GitHub web page after the merge.
 
 ## Result
 
