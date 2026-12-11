@@ -17,7 +17,10 @@
     "dev:api": "wrangler dev --port 8787",
     "lint:api": "redocly lint api/openapi.yaml",
     "test:api:local": "cd api/bruno && bru run --env local",
-    "test:api": "cd api/bruno && bru run --env production"
+    "test:api": "cd api/bruno && bru run --env production",
+    "check:brand-contrast": "node scripts/check-brand-contrast.mjs",
+    "test:voice": "node --test scripts/test/voice.test.mjs",
+    "build:voice-evidence": "node scripts/build-voice-evidence.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",

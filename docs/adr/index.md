@@ -19,3 +19,4 @@ A decision record (ADR) captures one decision: the context, the options, the cho
 | [ADR-0010](./0010-read-only-mcp-server.md) | Serve a read-only, stateless MCP server from the API's Worker | Accepted | 9 Dec 2026 |
 | [ADR-0011](./0011-dita-sample-with-dita-ot.md) | Build the DITA sample with DITA-OT in CI and commit the output | Accepted | 9 Dec 2026 |
 | [ADR-0012](./0012-confluence-pattern.md) | Keep Git as the source and mirror chosen pages to Confluence on demand | Accepted | 9 Dec 2026 |
+| [ADR-0013](./0013-brandbook.md) | Publish one brand book for all Bach Widy sites | Accepted | 11 Dec 2026 |

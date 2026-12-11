@@ -11,11 +11,13 @@ The state of the docs.bachwidy.site build at the end of the last work session. T
 | [#26](https://github.com/134ch/portfolio-bachwidy-site/pull/26) | Fixed the API quickstart after a fifth cold-reader run (an agent in Google Antigravity): `curl -sS`, a step 1 check that shows what `jq` hides, 2 more example outputs, and a note and errors section on `403` from Cloudflare for Python `urllib` | 3 |
 | [#28](https://github.com/134ch/portfolio-bachwidy-site/pull/28) | The quickstart works without `jq`: a Python command for every step, and what skipping `jq` shows. Prompted by Bach's own run, where `apt-get install jq` failed until `apt-get update` | 3 |
 | [#29](https://github.com/134ch/portfolio-bachwidy-site/pull/29) | Bach finished the quickstart with Python: steps 1 to 3 in 1 min 26 s. Explains the `curl: (23)` error from running a `jq` command without `jq`. Closes DOCS-10 and Phase 3 | 3 |
+| [#30](https://github.com/134ch/portfolio-bachwidy-site/pull/30) (open) | Brand book at `/brandbook`. Includes 9 LinkedIn post checks in the voice checker, with a measured value each and a slot for Bach's own data (`scripts/build-voice-evidence.mjs`, empty until his posts are exported) | None |
 
 ### New items waiting on Bach
 
 1. Decide whether to relax the Cloudflare rule on `bachwidy.site` that returns `403` to Python's default `urllib` client. It sits in front of every site on the zone, not just the API.
 2. DOCS-10 is done: Bach followed the quickstart to the end with Python on 11 Dec 2026. Item 4 in the 9 Dec list is done; the rest is unchanged.
+3. PR #30: review the brand book, decide on the 2 proposed rules (logo clear space, 35 words a sentence) and on fixing the Copy badge contrast on bachwidy.site, then merge. To fill the data lines, export LinkedIn posts to `data/linkedin-posts.csv` (columns `date`, `likes`, `text`) and run `npm run build:voice-evidence`.
 
 ## 9 Dec 2026
 

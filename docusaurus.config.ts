@@ -13,7 +13,7 @@ const config: Config = {
   // Shared type with bachwidy.site (ADR-0005).
   stylesheets: [
     {
-      href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
       type: 'text/css',
     },
   ],
@@ -97,7 +97,7 @@ const config: Config = {
     navbar: {
       title: 'Bach Widy Portfolio',
       logo: {
-        alt: 'BW, the Bach Widy mark',
+        alt: 'BW, the Bach Widy logo',
         src: 'img/logo.svg',
       },
       items: [
@@ -142,6 +142,7 @@ const config: Config = {
             {label: 'Contact', to: '/docs/contact'},
             {label: 'Documentation plan', to: '/docs/about-this-build/docs-plan'},
             {label: 'Style guide', to: '/docs/about-this-build/style-guide'},
+            {label: 'Brand book', to: '/brandbook'},
           ],
         },
         {

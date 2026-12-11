@@ -7,6 +7,8 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 11 Dec 2026 | [LinkedIn post checks in the voice checker](./2026-12-11-voice-post-checks.md) | None |
+| 11 Dec 2026 | [A brand book for all Bach Widy sites](./2026-12-11-brandbook.md) | None |
 | 11 Dec 2026 | [Phase 3 closes after Bach follows the API quickstart](./2026-12-11-phase-3-quickstart-bach-run.md) | 3 |
 | 11 Dec 2026 | [Phase 3: the API quickstart works without jq](./2026-12-11-phase-3-quickstart-without-jq.md) | 3 |
 | 11 Dec 2026 | [Phase 3: a fifth cold-reader run of the API quickstart](./2026-12-11-phase-3-quickstart-run-5.md) | 3 |
