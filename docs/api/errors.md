@@ -63,6 +63,22 @@ Wait for the number of seconds in the `Retry-After` header, then retry. See [Rat
 
 Retry once after a few seconds. If it keeps happening, [open a GitHub issue](https://github.com/134ch/portfolio-bachwidy-site/issues) with the request you sent and the time.
 
+## 403 Forbidden from Cloudflare
+
+A `403 Forbidden` response with a short plain-text body, not JSON, comes from Cloudflare, which hosts the site, not from the API. Cloudflare rejects some requests before they reach the API, based on the client's `User-Agent` header.
+
+On 11 Dec 2026, Python's built-in `urllib` with its default `User-Agent` (`Python-urllib/3.x`) got `403`, while `curl`, Node.js `fetch` and Python with a custom `User-Agent` got `200`. To fix it, send a `User-Agent` that names your client:
+
+```python
+import urllib.request
+
+request = urllib.request.Request(
+    "https://docs.bachwidy.site/api/v1",
+    headers={"User-Agent": "my-script/1.0"},
+)
+print(urllib.request.urlopen(request).status)  # 200
+```
+
 ## Rate limit
 
 Each IP address can send 60 requests a minute. Cloudflare counts requests separately in each of its locations, so the limit is approximate: you may get a few more requests before it applies.
