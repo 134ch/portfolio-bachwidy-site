@@ -26,6 +26,9 @@ jobs:
       - run: npx tsc
       # Every docs page links to at least 2 others and is linked from 1 (ADR-0008).
       - run: npm run check:page-links
+      # Every contrast ratio on /brandbook matches its colors (ADR-0013).
+      - run: npm run check:brand-contrast
+      - run: npm run test:voice
       # The API (ADR-0009): lint the OpenAPI file, then run the Bruno collection
       # against the Worker on this runner, serving this pull request's build.
       - run: npm run lint:api

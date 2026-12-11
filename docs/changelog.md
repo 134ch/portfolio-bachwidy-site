@@ -6,6 +6,11 @@ description: What changed on docs.bachwidy.site for readers, newest first, with 
 
 This page lists the changes a reader of the site would notice: new pages, new features and changed behavior. Process work, such as a new check, is listed only when it changes what readers get. The [build log](./build-log/index.md) has the full story of each work session, and every change links to its pull request.
 
+## 11 Dec 2026
+
+- **LinkedIn post checks.** The brand book's voice checker now runs 9 checks on a LinkedIn post, such as a hook of 10 words or fewer and a colon before a list, and shows the measured value for each. Each check has room for Bach's own data, which fills in once his posts are exported. ([pull request 30](https://github.com/134ch/portfolio-bachwidy-site/pull/30))
+- **Brand book.** A [brand book](pathname:///brandbook) for all Bach Widy sites: logo, both color modes, typography, voice rules, covers and charts, and a checklist, with a voice checker, a cover studio, design tokens and a block to paste into Claude. The site's logo and favicon now match bachwidy.site. ([pull request 30](https://github.com/134ch/portfolio-bachwidy-site/pull/30))
+
 ## 9 Dec 2026
 
 - **md2conf test and Confluence pattern.** A [test report](./about-this-build/md2conf-test.md) shows how 3 pages of this site look when md2conf mirrors them to Confluence, and [ADR-0012](./adr/0012-confluence-pattern.md) records how the site and Confluence relate. ([pull request 23](https://github.com/134ch/portfolio-bachwidy-site/pull/23))

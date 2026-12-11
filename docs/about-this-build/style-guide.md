@@ -20,6 +20,22 @@ This is version 0 of the rules the writing on this site follows. In Phase 1 it b
 - Do not use "honest" as a qualifier.
 - Do not invent urgency.
 
+### LinkedIn post checks
+
+Every LinkedIn post passes these before it goes out. The [voice checker in the brand book](pathname:///brandbook#checker) runs them on a pasted draft.
+
+- The hook, the first line, has 10 words or fewer.
+- A line that introduces a list ends with a colon.
+- Sentences are short: the average is at or under the target, and none is over 35 words.
+- The hook does not open with "I".
+- The hook does not open with "Here's how". Name the result, or write "How to".
+- No em dash anywhere, not even on a line of its own.
+- No hashtags and no emoji, unless the brief requires them.
+- No phrase from the never list, and no "not X, but Y" turn.
+- Optional: a real number in the first two lines, and only a number that can be proved.
+
+The sentence target starts at 15 words. Once enough posts are measured, it becomes the median of Bach's top posts. Each check also shows how posts that pass it did against posts that fail it, measured on Bach's own posts by `scripts/build-voice-evidence.mjs`. Until his LinkedIn posts are exported, the checker says there is no data yet.
+
 <!-- vale on -->
 
 ## Structure
@@ -97,5 +113,6 @@ Rules that need judgment stay manual: one content type per page, concrete proof,
 
 ## Related pages
 
+- [Brand book](pathname:///brandbook): colors, type, logo and voice for every Bach Widy site.
 - [Run the documentation checks locally](../guides/run-docs-checks-locally.md): how to run Vale and the other checks before a pull request.
 - [Article template](./templates/article-template.md): the style rules applied to a full page.
