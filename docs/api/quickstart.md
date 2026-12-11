@@ -17,6 +17,8 @@ You need:
   - **Python 3**, if you don't want to install `jq`. Each step has a "Without jq" command that does the same with Python. Ubuntu, WSL and most Linux systems include it; check with `python3 --version`.
   - **Nothing**. Delete the `| jq ...` part of a command, and `curl` prints the whole JSON response, indented. That works for steps 1 and 2, where the fields you need are easy to spot. In step 3, the page's Markdown prints as one long line with `\n` where each line break should be, so use `jq` or Python there.
 
+If you run a `jq` command without `jq` installed, you see `jq: command not found` (or `Command 'jq' not found` on Ubuntu) and then `curl: (23) Failure writing output to destination`. The request worked; the second line only means `curl` had nowhere to send the response. Use the "Without jq" command for that step instead.
+
 Every request goes to `https://docs.bachwidy.site`, and every API path starts with `/api/v1`.
 
 Every `curl` command uses `-sS`: `-s` hides the progress bar so `jq` or Python gets clean input, and `-S` still prints an error if the request fails, for example when the address has a typo or you are offline.

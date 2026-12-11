@@ -10,11 +10,12 @@ The state of the docs.bachwidy.site build at the end of the last work session. T
 | --- | --- | --- |
 | [#26](https://github.com/134ch/portfolio-bachwidy-site/pull/26) | Fixed the API quickstart after a fifth cold-reader run (an agent in Google Antigravity): `curl -sS`, a step 1 check that shows what `jq` hides, 2 more example outputs, and a note and errors section on `403` from Cloudflare for Python `urllib` | 3 |
 | [#28](https://github.com/134ch/portfolio-bachwidy-site/pull/28) | The quickstart works without `jq`: a Python command for every step, and what skipping `jq` shows. Prompted by Bach's own run, where `apt-get install jq` failed until `apt-get update` | 3 |
+| [#29](https://github.com/134ch/portfolio-bachwidy-site/pull/29) | Bach finished the quickstart with Python: steps 1 to 3 in 1 min 26 s. Explains the `curl: (23)` error from running a `jq` command without `jq`. Closes DOCS-10 and Phase 3 | 3 |
 
 ### New items waiting on Bach
 
 1. Decide whether to relax the Cloudflare rule on `bachwidy.site` that returns `403` to Python's default `urllib` client. It sits in front of every site on the zone, not just the API.
-2. DOCS-10 still needs a person to follow the quickstart. The 9 Dec list below is otherwise unchanged.
+2. DOCS-10 is done: Bach followed the quickstart to the end with Python on 11 Dec 2026. Item 4 in the 9 Dec list is done; the rest is unchanged.
 
 ## 9 Dec 2026
 
@@ -37,7 +38,7 @@ Outside the repository: Jira Free added with a DOCS Kanban board (Epics DOCS-1 t
 | Phase | Status |
 | --- | --- |
 | 0, 1, 2, 5, 6 | Done |
-| 3 API | Open: a cold reader follows the quickstart (DOCS-10) |
+| 3 API | Done 11 Dec 2026 (DOCS-10) |
 | 4 MCP | Open: MCP Inspector against production (DOCS-12) and a person following the Claude or Cursor steps (DOCS-13) |
 | 7 Launch and rhythm | In progress: launch post and 14 daily log entries in a row |
 
