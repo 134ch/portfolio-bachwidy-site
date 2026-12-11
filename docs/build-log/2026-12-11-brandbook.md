@@ -28,7 +28,7 @@ The build, the type check, the page link check, the contrast check, markdownlint
 
 ## Next
 
-- Bach reviews the page, especially the 2 proposed rules and the registers table.
+- Done: Bach approved both new rules and the ink-on-orange fix for the Copy badge on 11 Dec 2026.
 - A blind test, like the one in the shared brand book, needs pairs of real covers and posts; it can be added once Bach picks them.
 
 ## Related pages

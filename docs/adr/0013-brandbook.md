@@ -30,8 +30,8 @@ This site's own logo was also out of date. ADR-0005 used a temporary orange BW m
 ## Consequences
 
 - A change to the brand starts on the live site, then in `_brand.ts`; the page, the design tokens and the block for Claude follow from that one file.
-- The page states 2 rules that are new, marked as proposed: the clear space around the logo, and the voice checker's limit of 35 words a sentence.
-- The contrast table records one finding: white text on the Copy orange is 3.6:1, below the 4.5:1 that body text needs, and bachwidy.site uses it for the small text on its Copy badge.
+- The page adds 2 rules, approved by Bach on 11 Dec 2026: the clear space around the logo, and a limit of 35 words a sentence.
+- The contrast table found that white text on the Copy orange is 3.6:1, below the 4.5:1 that body text needs. Text on that orange is now dark ink (4.9:1), and the Copy badge on bachwidy.site was changed to match (134ch/bachwidy.site pull request 3).
 - The page is not linted for prose. Its text is reviewed in the pull request.
 
 ## Related pages

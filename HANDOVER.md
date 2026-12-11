@@ -17,7 +17,7 @@ The state of the docs.bachwidy.site build at the end of the last work session. T
 
 1. Decide whether to relax the Cloudflare rule on `bachwidy.site` that returns `403` to Python's default `urllib` client. It sits in front of every site on the zone, not just the API.
 2. DOCS-10 is done: Bach followed the quickstart to the end with Python on 11 Dec 2026. Item 4 in the 9 Dec list is done; the rest is unchanged.
-3. PR #30: review the brand book, decide on the 2 proposed rules (logo clear space, 35 words a sentence) and on fixing the Copy badge contrast on bachwidy.site, then merge. To fill the data lines, export LinkedIn posts to `data/linkedin-posts.csv` (columns `date`, `likes`, `text`) and run `npm run build:voice-evidence`.
+3. PR #30: Bach approved both new rules and the Copy badge fix on 11 Dec 2026. The badge fix is 134ch/bachwidy.site PR #3, waiting for Bach to approve its preview. To fill the data lines, export LinkedIn posts to `data/linkedin-posts.csv` (columns `date`, `likes`, `text`) and run `npm run build:voice-evidence`.
 
 ## 9 Dec 2026
 

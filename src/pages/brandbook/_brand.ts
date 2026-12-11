@@ -12,7 +12,7 @@
 
 export const VERSION = 'v1.0 · 11 Dec 2026';
 
-export type Swatch = {name: string; hex: string; role: string};
+export type Swatch = {name: string; hex: string; role: string; text?: string};
 
 export type Mode = {
   id: 'copy' | 'content' | 'docs';
@@ -92,9 +92,9 @@ export const MODES: Mode[] = [
 ];
 
 export const BADGES: Swatch[] = [
-  {name: 'Content', hex: '#0969DA', role: 'Badge on every Technical Content sample'},
-  {name: 'Copy', hex: '#EA580C', role: 'Badge on every Technical Copy sample'},
-  {name: 'Research', hex: '#57534E', role: 'Badge on tests and research, shown in both modes'},
+  {name: 'Content', hex: '#0969DA', role: 'Badge on every Technical Content sample', text: '#FFFFFF'},
+  {name: 'Copy', hex: '#EA580C', role: 'Badge on every Technical Copy sample. Dark ink text, never white', text: '#1C1917'},
+  {name: 'Research', hex: '#57534E', role: 'Badge on tests and research, shown in both modes', text: '#FFFFFF'},
 ];
 
 export type ContrastPair = {fg: string; bg: string; label: string; ratio: number; use: string};

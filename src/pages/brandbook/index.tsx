@@ -466,7 +466,7 @@ function claudeBlock(): string {
     parts.push(`- ${m.label}: ${m.audience} Headings ${m.headingFont}, body ${m.bodyFont}. Light: ${m.light.map((s) => `${s.name} ${s.hex}`).join(', ')}. Dark: ${m.dark.map((s) => `${s.name} ${s.hex}`).join(', ')}.`);
   }
   parts.push('- Research badge: grey #57534E, in both modes.');
-  parts.push('Proportions: 60% background, 30% surface, 10% accent. Text contrast at least 4.5:1; white on orange #EA580C is 3.6:1, so large text only.');
+  parts.push('Proportions: 60% background, 30% surface, 10% accent. Text contrast at least 4.5:1. Text on orange #EA580C is dark ink #1C1917 (4.9:1), never white (3.6:1), badges included.');
   parts.push('');
   parts.push('LOGO: the BW monogram on a tile split blue #0969DA (B, Content) and orange #EA580C (W, Copy), white letters. Letters only, two colors. Never recolor, stretch, rotate, add a symbol or add effects.');
   parts.push('');
@@ -737,7 +737,7 @@ export default function BrandBook(): React.ReactElement {
                     <img src={logo} alt="" width={160} height={160} />
                   </div>
                 </div>
-                <p>Proposed: keep a quarter of the tile’s width clear on every side, shown by the dashed line.</p>
+                <p>Keep a quarter of the tile’s width clear on every side, shown by the dashed line.</p>
               </Sub>
               <Sub n="2.3" label="Sizes">
                 <div className={styles.sizes}>
@@ -813,7 +813,7 @@ export default function BrandBook(): React.ReactElement {
                 <p>Every sample carries a badge with a fixed fill, so its mode is clear in any theme.</p>
                 <div className={styles.badgeRow}>
                   {BADGES.map((b) => (
-                    <span key={b.name} className={styles.badgeBig} style={{background: b.hex}}>
+                    <span key={b.name} className={styles.badgeBig} style={{background: b.hex, color: b.text ?? '#fff'}}>
                       {b.name}
                     </span>
                   ))}
@@ -868,8 +868,8 @@ export default function BrandBook(): React.ReactElement {
                   </tbody>
                 </table>
                 <p className={styles.note}>
-                  Ratios use the WCAG 2.x formula; body text needs 4.5:1. A script recomputes every ratio on this page in each build. The Copy badge on
-                  bachwidy.site puts 11 px white text on orange at 3.6:1, below that bar: dark ink on orange, at 4.9:1, would pass.
+                  Ratios use the WCAG 2.x formula; body text needs 4.5:1. A script recomputes every ratio on this page in each build. Text on the Copy
+                  orange is dark ink, at 4.9:1, never white, at 3.6:1. That includes the Copy badge.
                 </p>
               </Sub>
             </div>
