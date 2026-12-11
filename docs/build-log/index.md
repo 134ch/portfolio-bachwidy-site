@@ -7,6 +7,7 @@ The build log records each work session: what was done, why, which tools and com
 
 | Date | Entry | Phase |
 | --- | --- | --- |
+| 11 Dec 2026 | [Phase 3 closes after Bach follows the API quickstart](./2026-12-11-phase-3-quickstart-bach-run.md) | 3 |
 | 11 Dec 2026 | [Phase 3: the API quickstart works without jq](./2026-12-11-phase-3-quickstart-without-jq.md) | 3 |
 | 11 Dec 2026 | [Phase 3: a fifth cold-reader run of the API quickstart](./2026-12-11-phase-3-quickstart-run-5.md) | 3 |
 | 9 Dec 2026 | [Phase 3: the API quickstart tested with a cold AI reader](./2026-12-09-phase-3-quickstart-agent-test.md) | 3 |
