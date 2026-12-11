@@ -13,8 +13,7 @@ The state of the docs.bachwidy.site build at the end of the last work session. T
 ### New items waiting on Bach
 
 1. Decide whether to relax the Cloudflare rule on `bachwidy.site` that returns `403` to Python's default `urllib` client. It sits in front of every site on the zone, not just the API.
-2. Delete the branch `tmp-probe-quickstart-claims` on GitHub. The cloud workspace could not.
-3. DOCS-10 still needs a person to follow the quickstart. The 9 Dec list below is otherwise unchanged.
+2. DOCS-10 still needs a person to follow the quickstart. The 9 Dec list below is otherwise unchanged.
 
 ## 9 Dec 2026
 
