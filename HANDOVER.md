@@ -2,6 +2,20 @@
 
 The state of the docs.bachwidy.site build at the end of the last work session. The [roadmap](docs/about-this-build/roadmap.md) has the full plan and the [build log](docs/build-log/index.md) has the detail of each session. A detailed handover in Indonesian goes to Bach by email.
 
+## 11 Dec 2026
+
+### Done today
+
+| Pull request | What it did | Phase |
+| --- | --- | --- |
+| This one | Fixed the API quickstart after a fifth cold-reader run (an agent in Google Antigravity): `curl -sS`, a step 1 check that shows what `jq` hides, 2 more example outputs, and a note and errors section on `403` from Cloudflare for Python `urllib` | 3 |
+
+### Waiting on Bach
+
+1. Decide whether to relax the Cloudflare rule on `bachwidy.site` that returns `403` to Python's default `urllib` client. It sits in front of every site on the zone, not just the API.
+2. Delete the branch `tmp-probe-quickstart-claims` on GitHub. The cloud workspace could not.
+3. DOCS-10 still needs a person to follow the quickstart. The 9 Dec list below is otherwise unchanged.
+
 ## 9 Dec 2026
 
 ### Done today
