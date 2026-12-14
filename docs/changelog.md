@@ -6,6 +6,10 @@ description: What changed on docs.bachwidy.site for readers, newest first, with 
 
 This page lists the changes a reader of the site would notice: new pages, new features and changed behavior. Process work, such as a new check, is listed only when it changes what readers get. The [build log](./build-log/index.md) has the full story of each work session, and every change links to its pull request.
 
+## 14 Dec 2026
+
+- **SimQuote specification and decision page.** A new [SimQuote](./simquote.md) page documents the product direction, two-stage Seed cost structure, realistic 3D pipeline, 3 showcase worlds, and decision log for `simquote.co.uk`, backed by [ADR-0014](./adr/0014-simquote-direction-and-3d-boundary.md). ([pull request 31](https://github.com/134ch/portfolio-bachwidy-site/pull/31))
+
 ## 11 Dec 2026
 
 - **LinkedIn post checks.** The brand book's voice checker now runs 9 checks on a LinkedIn post, such as a hook of 10 words or fewer and a colon before a list, and shows the measured value for each. Each check has room for Bach's own data, which fills in once his posts are exported. ([pull request 30](https://github.com/134ch/portfolio-bachwidy-site/pull/30))
