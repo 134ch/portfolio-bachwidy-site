@@ -2,6 +2,14 @@
 
 The state of the docs.bachwidy.site build at the end of the last work session. The [roadmap](docs/about-this-build/roadmap.md) has the full plan and the [build log](docs/build-log/index.md) has the detail of each session. A detailed handover in Indonesian goes to Bach by email.
 
+## 14 Dec 2026
+
+### Done on 14 Dec 2026
+
+| Pull request | What it did | Phase |
+| --- | --- | --- |
+| [#31](https://github.com/134ch/portfolio-bachwidy-site/pull/31) (open) | Added a dedicated [SimQuote](docs/simquote.md) specification and decision log page, [ADR-0014](docs/adr/0014-simquote-direction-and-3d-boundary.md) on the separate repository and server-side Sculta `GPL-3.0` boundary, and a 14 Dec 2026 build log entry, leaving `134ch/emdash-preview` untouched until 18 Dec 2026 | None |
+
 ## 11 Dec 2026
 
 ### Done on 11 Dec 2026

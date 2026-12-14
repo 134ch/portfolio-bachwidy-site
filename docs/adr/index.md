@@ -20,3 +20,4 @@ A decision record (ADR) captures one decision: the context, the options, the cho
 | [ADR-0011](./0011-dita-sample-with-dita-ot.md) | Build the DITA sample with DITA-OT in CI and commit the output | Accepted | 9 Dec 2026 |
 | [ADR-0012](./0012-confluence-pattern.md) | Keep Git as the source and mirror chosen pages to Confluence on demand | Accepted | 9 Dec 2026 |
 | [ADR-0013](./0013-brandbook.md) | Publish one brand book for all Bach Widy sites | Accepted | 11 Dec 2026 |
+| [ADR-0014](./0014-simquote-direction-and-3d-boundary.md) | Build SimQuote in a separate repository with a server-side Sculta boundary | Accepted | 14 Dec 2026 |

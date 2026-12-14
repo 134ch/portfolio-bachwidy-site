@@ -14,6 +14,7 @@ The site is also a sample of its own subject. Every step of the build is written
 | --- | --- |
 | Learn who Bach is and what this site shows | [About](./about.md) |
 | See every article and live site in one list | [All writing and sites](./writing-and-sites.md) |
+| Follow the SimQuote specification, 3D stack and decisions | [SimQuote](./simquote.md) |
 | Read an evidence-backed project writeup | [Case studies: Markdown converters benchmark](./case-studies/markdown-converters-benchmark.md) |
 | Follow step-by-step repository instructions | [How-to guides: Run docs checks locally](./guides/run-docs-checks-locally.md) |
 | Browse long-form essays and writing samples | [Articles](./articles/index.md) |
