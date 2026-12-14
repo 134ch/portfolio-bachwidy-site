@@ -14,6 +14,7 @@ The `docs/` directory follows a top-to-bottom order tailored to visitors: first 
 | `docs/intro.md` | Start here | 1 | Explanation | Entry point with navigation links and current build phase |
 | `docs/about.md` | About | 2 | Explanation | Background on Bachtiar Widyantoro and what this site demonstrates |
 | `docs/writing-and-sites.md` | All writing and sites | 3 | Reference | One list of every published article and public site |
+| `docs/simquote.md` | SimQuote | 3.5 | Reference | Specification, 3D architecture, showcase worlds, and decision log for `simquote.co.uk` |
 | `docs/case-studies/` | Case studies | 4 | Case study | Evidence-backed project write-ups and benchmarks |
 | `docs/guides/` | Guides | 5 | How-to guide | Step-by-step instructions for a concrete task |
 | `docs/articles/` | Articles | 6 | Article, Reference | Articles hosted on this site |
