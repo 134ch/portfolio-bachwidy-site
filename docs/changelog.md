@@ -8,7 +8,7 @@ This page lists the changes a reader of the site would notice: new pages, new fe
 
 ## 15 Dec 2026
 
-- **Contributor role and outside articles.** [About](./about.md) now notes that Bach has been a contributor to World of Technical Writing on Hashnode since 8 December 2026. [All writing and sites](./writing-and-sites.md) has a new section for articles in other publications, starting with his first article there. (pull request PRNUM)
+- **Contributor role and outside articles.** [About](./about.md) now notes that Bach has been a contributor to World of Technical Writing on Hashnode since 8 December 2026. [All writing and sites](./writing-and-sites.md) has a new section for articles in other publications, starting with his first article there. ([pull request 32](https://github.com/134ch/portfolio-bachwidy-site/pull/32))
 
 ## 11 Dec 2026
 
