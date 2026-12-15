@@ -1,10 +1,10 @@
 ---
 title: All writing and sites
 sidebar_position: 3
-description: One list of every published article by Bachtiar Widyantoro on LinkedIn, this site and abo.co.id, plus every public site under bachwidy.site.
+description: One list of every published article by Bachtiar Widyantoro on LinkedIn, Hashnode, this site and abo.co.id, plus every public site under bachwidy.site.
 ---
 
-This page lists everything Bach has published, in one place: articles on LinkedIn, on this site and on abo.co.id, and every public site under `bachwidy.site`. Use it to find a writing sample or a live build without searching his profiles.
+This page lists everything Bach has published, in one place: articles on LinkedIn, in other publications, on this site and on abo.co.id, and every public site under `bachwidy.site`. Use it to find a writing sample or a live build without searching his profiles.
 
 Last verified: 6 Dec 2026, against the LinkedIn articles tab and the `bachwidy.site` DNS records.
 
@@ -22,6 +22,14 @@ Bach has published 6 articles on LinkedIn, newest first. Where a topic also has 
 | 9 Mar 2025 | [A Writer's Journey: From Broke to Millionaire - How Nicolas Cole's Path Changed Mine](https://www.linkedin.com/pulse/writers-journey-from-broke-millionaire-summary-coles-widyantoro-pimif/) | Essay | 12 min | None |
 
 Read times are the ones LinkedIn shows. The 4 articles from November 2026 onward are the strongest technical samples, because each one reports a test, a dataset or a build you can check.
+
+## Articles in other publications
+
+Bach writes for publications run by other people as a contributor. The publication's editor reviews and publishes each article.
+
+| Date | Article | Publication | Type | On this site |
+| --- | --- | --- | --- | --- |
+| 9 Dec 2026 | [How to Test Technical Documentation with AI Agents: A Practical 6-Step Guide](https://tech-writing.hashnode.dev/how-to-test-technical-documentation-with-ai-agents) | [World of Technical Writing](https://tech-writing.hashnode.dev) on Hashnode | Experiment | The page it tests: [API quickstart](./api/quickstart.md) |
 
 ## Articles on this site
 

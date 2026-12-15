@@ -6,6 +6,10 @@ description: What changed on docs.bachwidy.site for readers, newest first, with 
 
 This page lists the changes a reader of the site would notice: new pages, new features and changed behavior. Process work, such as a new check, is listed only when it changes what readers get. The [build log](./build-log/index.md) has the full story of each work session, and every change links to its pull request.
 
+## 15 Dec 2026
+
+- **Contributor role and outside articles.** [About](./about.md) now notes that Bach has been a contributor to World of Technical Writing on Hashnode since 8 December 2026. [All writing and sites](./writing-and-sites.md) has a new section for articles in other publications, starting with his first article there. ([pull request 32](https://github.com/134ch/portfolio-bachwidy-site/pull/32))
+
 ## 11 Dec 2026
 
 - **LinkedIn post checks.** The brand book's voice checker now runs 9 checks on a LinkedIn post, such as a hook of 10 words or fewer and a colon before a list, and shows the measured value for each. Each check has room for Bach's own data, which fills in once his posts are exported. ([pull request 30](https://github.com/134ch/portfolio-bachwidy-site/pull/30))
