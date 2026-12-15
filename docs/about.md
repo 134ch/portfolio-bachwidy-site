@@ -20,7 +20,7 @@ Since Jun 2023, Bach has worked as the Website Administrator at PT ABO Madalex I
 
 That site content reached 4K clicks and 483.4K impressions in Google Search Console. Outside that role, he works as a B2B technical writer and copywriter, and publishes technical documentation samples on this site and on [euler.bachwidy.site](https://euler.bachwidy.site).
 
-Since 8 December 2026, Bach has been a contributor to [World of Technical Writing](https://tech-writing.hashnode.dev), a technical writing publication on Hashnode. His first article, [How to Test Technical Documentation with AI Agents](https://tech-writing.hashnode.dev/how-to-test-technical-documentation-with-ai-agents), uses an AI agent as a test reader for this site's [API quickstart](./api/quickstart.md).
+Since 8 December 2026, Bach has been a contributor to [World of Technical Writing](https://tech-writing.hashnode.dev), a technical writing publication on Hashnode. His articles there are listed under [Articles in other publications](./writing-and-sites.md#articles-in-other-publications).
 
 ## How he works
 

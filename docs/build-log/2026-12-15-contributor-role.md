@@ -10,7 +10,7 @@ Show on this site that Bach writes for a publication run by someone else, and li
 
 ## What was done
 
-1. Added a paragraph to [About](../about.md): since 8 December 2026, Bach has been a contributor to World of Technical Writing, a technical writing publication on Hashnode. The date is the day the publication's editor invited him as a contributor and he joined Hashnode.
+1. Added a paragraph to [About](../about.md): since 8 December 2026, Bach has been a contributor to World of Technical Writing, a technical writing publication on Hashnode. The date is the day the publication's editor invited him as a contributor and he joined Hashnode. The paragraph links to the list of his articles in the publication rather than naming one, so it stays correct as he publishes more.
 2. Added an "Articles in other publications" section to [All writing and sites](../writing-and-sites.md), with the first article, published on 9 Dec 2026. The row links back to the [API quickstart](../api/quickstart.md), the page the article tests.
 3. Added `Hashnode` to the Vale vocabulary, so the prose check doesn't flag it as a spelling error.
 
