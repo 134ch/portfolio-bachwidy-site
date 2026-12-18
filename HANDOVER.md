@@ -2,6 +2,32 @@
 
 The state of the docs.bachwidy.site build at the end of the last work session. The [roadmap](docs/about-this-build/roadmap.md) has the full plan and the [build log](docs/build-log/index.md) has the detail of each session. A detailed handover in Indonesian goes to Bach by email.
 
+## 18 Dec 2026 (account-wide handover snapshot)
+
+No build session since 15 Dec. This section collects the state from the Tecnical Writer handover (Claude Doc, updated 15 Dec) and the account-wide handover.
+
+### State
+
+- Phases 0 to 3 are done. The API is live at `/api/v1`, the MCP server at `/mcp`, the brand book at `/brandbook`. The API smoke test runs daily at 08:17 WIB.
+- [#32](https://github.com/134ch/portfolio-bachwidy-site/pull/32) merged 15 Dec: Bach's World of Technical Writing contributor role (since 8 December 2026) on About and in All writing and sites.
+- The second World of Technical Writing article went live on 15 Dec: [How to Build a Technical Writing Portfolio With AI](https://tech-writing.hashnode.dev/how-to-build-a-technical-writing-portfolio-with-ai).
+- [#31](https://github.com/134ch/portfolio-bachwidy-site/pull/31) is still open.
+
+### Next steps
+
+1. Add the second World of Technical Writing article to All writing and sites.
+2. Fill the voice checker data: export LinkedIn posts to `data/linkedin-posts.csv`, then run `npm run build:voice-evidence`.
+3. Phase 4: MCP Inspector against production (DOCS-12) and a person following the Claude or Cursor steps (DOCS-13).
+4. Update the skills ledger: Claude built the OpenAPI, Redocly and Bruno parts, and Bach decides how to claim them.
+
+### Waiting on Bach
+
+1. The Cloudflare rule that returns `403` to Python's `urllib` (see 11 Dec).
+2. List, label as spec, or hide `proposal.bachwidy.site` and `paragon.bachwidy.site`.
+3. Wording of the Services page, navbar order, and ADR-0009.
+4. Whether `demo.bachwidy.site` can become a case study.
+5. Review PR #31.
+
 ## 11 Dec 2026
 
 ### Done on 11 Dec 2026
